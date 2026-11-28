@@ -1,0 +1,2 @@
+# Phase 0 — 2026-11-28
+GitHub and Railway connectivity previously verified; WeatherEdge repo and two-service Railway deployment inspected read-only. TailEdge private repo main verified with push/admin access. Approved $35/month infrastructure ceiling, no paid provisioning yet. Pending: current official API contract tests, historical coverage, fees, settlement, reference wallet verification, runtime tests. No application built or deployed.
