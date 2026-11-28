@@ -1,0 +1,2 @@
+# Acceptance gates
+Unit tests for token mapping, VWAP, fees, EV, Kelly, ledger and settlement. Integration tests for API fixtures, pagination, stale timestamps, reconnect, restart, duplicate prevention, DB failure and migrations. UI tests for filters and blocked reasons. Reconcile cash and NAV; test backup restore. Record data provenance and coverage. Prospective validation >=6 weeks AND sufficient independent resolutions; report calibration, net returns, drawdown, costs and uncertainty. No profitability claims before evidence.
