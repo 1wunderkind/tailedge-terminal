@@ -19,7 +19,7 @@ if [[ -z "${PG_TEST_URL:-}" ]]; then
   "${RUN[@]}" "$PG_BIN/pg_ctl" -D "$WORK/data" -o "-k $WORK -p 55432 -c listen_addresses=''" -l "$WORK/log" -w start >/dev/null
   CLEANUP="$WORK"
   trap '"${RUN[@]}" "$PG_BIN/pg_ctl" -D "$CLEANUP/data" -m fast stop >/dev/null 2>&1 || true' EXIT
-  PG_TEST_URL="postgresql://tailedge@/postgres?host=$WORK&port=55432"
+  PG_TEST_URL="postgresql://tailedge@localhost/postgres?host=$WORK&port=55432"
 fi
 
 PSQL=(psql "$PG_TEST_URL" -v ON_ERROR_STOP=1 -q -X)
@@ -45,4 +45,6 @@ A=$(head -1 /tmp/tailedge-claim-a.txt)
 echo "   worker A claimed job $A, worker B claimed job $B"
 [[ -n "$A" && -n "$B" && "$A" != "$B" ]] || { echo "FAIL: concurrent claim overlap"; exit 1; }
 rm -f /tmp/tailedge-claim-a.txt
+echo "== TypeScript DB integration tests (fresh database per test file)"
+( cd "$ROOT" && PG_TEST_URL="$PG_TEST_URL" npx vitest run tests/db )
 echo "== DB TESTS PASSED"

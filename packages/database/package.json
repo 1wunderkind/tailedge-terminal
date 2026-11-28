@@ -1,0 +1,15 @@
+{
+  "name": "@tailedge/database",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tailedge/core": "0.1.0",
+    "@tailedge/providers": "0.1.0",
+    "@tailedge/shared": "0.1.0",
+    "pg": "^8.23.1"
+  }
+}
