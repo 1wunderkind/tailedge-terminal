@@ -1,0 +1,352 @@
+{
+  "minutes": 10,
+  "intervalSec": 5,
+  "finishedAt": "2026-11-28T22:46:59.817Z",
+  "clockOffsetMs": [
+    -335,
+    -288,
+    -245,
+    -255,
+    -258,
+    -370,
+    -248,
+    -380,
+    -488,
+    -279
+  ],
+  "totals": {
+    "active": {
+      "hashChanges": 1102,
+      "tsChanges": 1102,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0
+    },
+    "quiet": {
+      "hashChanges": 0,
+      "tsChanges": 0,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0
+    }
+  },
+  "perToken": [
+    {
+      "group": "active",
+      "question": "Will the Fed decrease interest rates by 25 bps after the December 2026",
+      "volume24hr": 1587673.439002,
+      "polls": 120,
+      "hashChanges": 61,
+      "tsChanges": 61,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 107,
+        "p50": 5006,
+        "max": 29603
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 20
+      }
+    },
+    {
+      "group": "active",
+      "question": "Predict.fun FDV above $1B one day after launch?",
+      "volume24hr": 560810.4578519999,
+      "polls": 120,
+      "hashChanges": 115,
+      "tsChanges": 115,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 57,
+        "p50": 826,
+        "max": 5618
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 15
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Pedro Sánchez be the next Prime Minister of Spain?",
+      "volume24hr": 399918.19757599995,
+      "polls": 120,
+      "hashChanges": 110,
+      "tsChanges": 110,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 51,
+        "p50": 967,
+        "max": 14774
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 17
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will there be no change in Fed interest rates after the December 2026 ",
+      "volume24hr": 370513.0643209999,
+      "polls": 120,
+      "hashChanges": 63,
+      "tsChanges": 63,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 68,
+        "p50": 4246,
+        "max": 28420
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 18
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Shakhtar Donetsk win the 2026-27 UEFA Champions League Championsh",
+      "volume24hr": 333245.185,
+      "polls": 120,
+      "hashChanges": 18,
+      "tsChanges": 18,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 63,
+        "p50": 18787,
+        "max": 55135
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 20
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will JD Vance win the 2028 US Presidential Election?",
+      "volume24hr": 321697.5342899999,
+      "polls": 120,
+      "hashChanges": 119,
+      "tsChanges": 119,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 48,
+        "p50": 70,
+        "max": 2005
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 2
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Celje win the 2026-27 UEFA Europa League Championship?",
+      "volume24hr": 295366.84,
+      "polls": 120,
+      "hashChanges": 40,
+      "tsChanges": 40,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 47,
+        "p50": 10239,
+        "max": 57265
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 20
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Kuomintang (KMT) win the most head of local government elections ",
+      "volume24hr": 280914.172416,
+      "polls": 120,
+      "hashChanges": 119,
+      "tsChanges": 119,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 51,
+        "p50": 470,
+        "max": 3290
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 14
+      }
+    },
+    {
+      "group": "active",
+      "question": "Trump out as President before 2027?",
+      "volume24hr": 279386.4148910001,
+      "polls": 120,
+      "hashChanges": 51,
+      "tsChanges": 51,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 54,
+        "p50": 6984,
+        "max": 52685
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 19
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?",
+      "volume24hr": 274723.740038,
+      "polls": 120,
+      "hashChanges": 119,
+      "tsChanges": 119,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 49,
+        "p50": 76,
+        "max": 1527
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 2
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Bournemouth win the 2026-27 English Premier League (EPL) Champion",
+      "volume24hr": 247937.686667,
+      "polls": 120,
+      "hashChanges": 22,
+      "tsChanges": 22,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 544,
+        "p50": 17470,
+        "max": 53290
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 20
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will PP win the most seats in the 2026 Spanish general election?",
+      "volume24hr": 241786.585896,
+      "polls": 120,
+      "hashChanges": 94,
+      "tsChanges": 94,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 72,
+        "p50": 2034,
+        "max": 20573
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 17
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will SE Palmeiras win on 2026-11-28?",
+      "volume24hr": 230027.822425,
+      "polls": 120,
+      "hashChanges": 3,
+      "tsChanges": 3,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 1239,
+        "p50": 114883,
+        "max": 384884
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 20
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Alberto Núñez Feijóo be the next Prime Minister of Spain?",
+      "volume24hr": 226560.02276799997,
+      "polls": 120,
+      "hashChanges": 109,
+      "tsChanges": 109,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 56,
+        "p50": 1095,
+        "max": 7862
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 14
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will the Fed increase interest rates by 50+ bps after the December 202",
+      "volume24hr": 206577.80538500004,
+      "polls": 120,
+      "hashChanges": 59,
+      "tsChanges": 59,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 148,
+        "p50": 5194,
+        "max": 28374
+      },
+      "batch": {
+        "n": 20,
+        "agreeWithSingle": 19
+      }
+    }
+  ]
+}

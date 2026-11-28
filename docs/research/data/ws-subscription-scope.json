@@ -1,0 +1,66 @@
+{
+  "at": "2026-11-28T23:06:15.492Z",
+  "results": [
+    {
+      "scenario": "A: 500 + dynamic 500",
+      "groups": [
+        {
+          "group": "initial",
+          "requested": 500,
+          "snapshots": 500
+        },
+        {
+          "group": "dynamic#1",
+          "requested": 500,
+          "snapshots": 500
+        }
+      ],
+      "totalSnapshots": 1000,
+      "closedEarly": null
+    },
+    {
+      "scenario": "B: 100 + dynamic 751",
+      "groups": [
+        {
+          "group": "initial",
+          "requested": 100,
+          "snapshots": 100
+        },
+        {
+          "group": "dynamic#1",
+          "requested": 751,
+          "snapshots": 751
+        }
+      ],
+      "totalSnapshots": 851,
+      "closedEarly": null
+    },
+    {
+      "scenario": "C: 500 + dynamic 250 x3",
+      "groups": [
+        {
+          "group": "initial",
+          "requested": 500,
+          "snapshots": 500
+        },
+        {
+          "group": "dynamic#1",
+          "requested": 250,
+          "snapshots": 250
+        },
+        {
+          "group": "dynamic#2",
+          "requested": 250,
+          "snapshots": 250
+        },
+        {
+          "group": "dynamic#3",
+          "requested": 250,
+          "snapshots": 250
+        }
+      ],
+      "totalSnapshots": 1250,
+      "closedEarly": null
+    }
+  ]
+}

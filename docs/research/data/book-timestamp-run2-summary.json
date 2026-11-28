@@ -1,0 +1,663 @@
+{
+  "minutes": 6,
+  "intervalSec": 5,
+  "finishedAt": "2026-11-28T22:57:04.833Z",
+  "clockOffsetMs": [
+    -373,
+    -292,
+    -536,
+    -431,
+    -340,
+    -400
+  ],
+  "totals": {
+    "active": {
+      "hashChanges": 619,
+      "tsChanges": 619,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0
+    },
+    "quiet": {
+      "hashChanges": 176,
+      "tsChanges": 176,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0
+    }
+  },
+  "perToken": [
+    {
+      "group": "active",
+      "question": "Will the Fed decrease interest rates by 25 bps after the December 2026",
+      "volume24hr": 1584673.028502,
+      "polls": 72,
+      "hashChanges": 44,
+      "tsChanges": 44,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 429,
+        "p50": 4417,
+        "max": 9607
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "active",
+      "question": "Predict.fun FDV above $1B one day after launch?",
+      "volume24hr": 560810.4578519999,
+      "polls": 72,
+      "hashChanges": 50,
+      "tsChanges": 50,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 56,
+        "p50": 2482,
+        "max": 17336
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 10
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Pedro Sánchez be the next Prime Minister of Spain?",
+      "volume24hr": 404226.685215,
+      "polls": 72,
+      "hashChanges": 55,
+      "tsChanges": 55,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 70,
+        "p50": 1986,
+        "max": 21023
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will there be no change in Fed interest rates after the December 2026 ",
+      "volume24hr": 370672.66432099993,
+      "polls": 72,
+      "hashChanges": 36,
+      "tsChanges": 36,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 130,
+        "p50": 5301,
+        "max": 22144
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Shakhtar Donetsk win the 2026-27 UEFA Champions League Championsh",
+      "volume24hr": 328850.185,
+      "polls": 72,
+      "hashChanges": 8,
+      "tsChanges": 8,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 283,
+        "p50": 25304,
+        "max": 55315
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will JD Vance win the 2028 US Presidential Election?",
+      "volume24hr": 321697.53429,
+      "polls": 72,
+      "hashChanges": 71,
+      "tsChanges": 71,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 49,
+        "p50": 68,
+        "max": 757
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 1
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Kuomintang (KMT) win the most head of local government elections ",
+      "volume24hr": 306181.39310999995,
+      "polls": 72,
+      "hashChanges": 71,
+      "tsChanges": 71,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 54,
+        "p50": 608,
+        "max": 1940
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 8
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Celje win the 2026-27 UEFA Europa League Championship?",
+      "volume24hr": 295366.84,
+      "polls": 72,
+      "hashChanges": 22,
+      "tsChanges": 22,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 272,
+        "p50": 9655,
+        "max": 44002
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?",
+      "volume24hr": 281813.42351700005,
+      "polls": 72,
+      "hashChanges": 71,
+      "tsChanges": 71,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 54,
+        "p50": 89,
+        "max": 1262
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 2
+      }
+    },
+    {
+      "group": "active",
+      "question": "Trump out as President before 2027?",
+      "volume24hr": 279386.4148910001,
+      "polls": 72,
+      "hashChanges": 32,
+      "tsChanges": 32,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 49,
+        "p50": 7610,
+        "max": 53814
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 11
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Bournemouth win the 2026-27 English Premier League (EPL) Champion",
+      "volume24hr": 247937.686667,
+      "polls": 72,
+      "hashChanges": 10,
+      "tsChanges": 10,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 545,
+        "p50": 20664,
+        "max": 53292
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will PP win the most seats in the 2026 Spanish general election?",
+      "volume24hr": 241852.93724599996,
+      "polls": 72,
+      "hashChanges": 60,
+      "tsChanges": 60,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 73,
+        "p50": 2083,
+        "max": 12318
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 10
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will SE Palmeiras win on 2026-11-28?",
+      "volume24hr": 230704.69242500004,
+      "polls": 72,
+      "hashChanges": 2,
+      "tsChanges": 2,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 3507,
+        "p50": 78356,
+        "max": 198451
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will Alberto Núñez Feijóo be the next Prime Minister of Spain?",
+      "volume24hr": 229765.74464700004,
+      "polls": 72,
+      "hashChanges": 56,
+      "tsChanges": 56,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 102,
+        "p50": 1798,
+        "max": 13210
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 10
+      }
+    },
+    {
+      "group": "active",
+      "question": "Will the Fed increase interest rates by 50+ bps after the December 202",
+      "volume24hr": 217697.73538500004,
+      "polls": 72,
+      "hashChanges": 31,
+      "tsChanges": 31,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 173,
+        "p50": 6265,
+        "max": 46520
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will Stripe's valuation hit (HIGH) $225B by December 31?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 6,
+      "tsChanges": 6,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 102,
+        "p50": 28541,
+        "max": 55098
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 11
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will Titan launch a token by December 31, 2026?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 6,
+      "tsChanges": 6,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 117,
+        "p50": 35502,
+        "max": 164280
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will Waymo operate in 20-23 cities on December 31 2026?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 8,
+      "tsChanges": 8,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 279,
+        "p50": 27926,
+        "max": 82162
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will there be fewer than 20 West Nile neuroinvasive disease cases amon",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 20,
+      "tsChanges": 20,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 111,
+        "p50": 13245,
+        "max": 72380
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 11
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will Honório Augusto Lopes win the 2025 Guinea-Bissau presidential ele",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 13,
+      "tsChanges": 13,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 865,
+        "p50": 17999,
+        "max": 64517
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 11
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will the US strike 14 countries in 2026?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 3,
+      "tsChanges": 3,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 498,
+        "p50": 100921,
+        "max": 275380
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will the Bank of Israel make no change to the Bank of Israel Interest ",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 16,
+      "tsChanges": 16,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 325,
+        "p50": 22585,
+        "max": 177791
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will the Republican Party candidate win the 2026 IN-05 House election ",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 0,
+      "tsChanges": 0,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 16786297,
+        "p50": 16966171,
+        "max": 17141093
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Hyperbeat FDV above $400M one day after launch?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 4,
+      "tsChanges": 4,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 378,
+        "p50": 161064,
+        "max": 335998
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will North Korea recognize Israel by December 31?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 0,
+      "tsChanges": 0,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 431085,
+        "p50": 611111,
+        "max": 786031
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will the Democratic Party candidate win the 2026 OH-09 House election ",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 0,
+      "tsChanges": 0,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 1183157,
+        "p50": 1363071,
+        "max": 1538145
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will Mark Zuckerberg be richest person on December 31?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 3,
+      "tsChanges": 3,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 2633,
+        "p50": 64743,
+        "max": 219990
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will the Republican Party candidate win the 2026 Texas gubernatorial e",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 58,
+      "tsChanges": 58,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 53,
+        "p50": 385,
+        "max": 17181
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 8
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will OpenAI announce a phone in 2026?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 31,
+      "tsChanges": 31,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 122,
+        "p50": 10157,
+        "max": 151366
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 10
+      }
+    },
+    {
+      "group": "quiet",
+      "question": "Will Trump deport 500-600k people?",
+      "volume24hr": null,
+      "polls": 72,
+      "hashChanges": 8,
+      "tsChanges": 8,
+      "tsChangedHashSame": 0,
+      "hashChangedTsSame": 0,
+      "tsBackwards": 0,
+      "tsAfterReceipt": 0,
+      "lagMs": {
+        "min": 71,
+        "p50": 41759,
+        "max": 122885
+      },
+      "batch": {
+        "n": 12,
+        "agreeWithSingle": 12
+      }
+    }
+  ]
+}
