@@ -129,12 +129,13 @@ describe.skipIf(!PG_TEST_URL)("repositories and jobs", () => {
 
   it("records rejections once per reason set and refreshes last_seen_at", async () => {
     const iss = [{ code: "MARKET_NOT_YES_NO" as const, message: "x", severity: "error" as const }];
-    await recordRejection(db.pool, "abc", iss, { id: "abc" }, new Date("2026-11-28T22:00:00Z"));
-    await recordRejection(db.pool, "abc", iss, { id: "abc" }, new Date("2026-11-28T22:05:00Z"));
+    expect(await recordRejection(db.pool, "abc", iss, { id: "abc" }, new Date("2026-11-28T22:00:00Z"))).toBe("inserted");
+    expect(await recordRejection(db.pool, "abc", iss, { id: "abc" }, new Date("2026-11-28T22:05:00Z"))).toBe("unchanged"); // < 1 h
+    expect(await recordRejection(db.pool, "abc", iss, { id: "abc" }, new Date("2026-11-28T23:05:00Z"))).toBe("refreshed");
     const r = (await db.pool.query(`SELECT count(*)::int AS n, max(last_seen_at) AS seen, min(observed_at) AS first FROM market_rejections`)).rows[0];
     expect(r.n).toBe(1);
     expect((r.first as Date).toISOString()).toBe("2026-11-28T22:00:00.000Z");
-    expect((r.seen as Date).toISOString()).toBe("2026-11-28T22:05:00.000Z");
+    expect((r.seen as Date).toISOString()).toBe("2026-11-28T23:05:00.000Z");
   });
 
   it("stores a real book snapshot with capped levels, idempotently", async () => {

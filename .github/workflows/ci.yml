@@ -10,9 +10,15 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 16 = local test cluster; 18 = Railway's postgres-ssl template (WeatherEdge runs 18)
+        postgres: ["16", "18"]
+    name: check (postgres ${{ matrix.postgres }})
     services:
       postgres:
-        image: postgres:16
+        image: postgres:${{ matrix.postgres }}
         env:
           POSTGRES_USER: tailedge
           POSTGRES_PASSWORD: tailedge

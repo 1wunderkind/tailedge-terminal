@@ -178,17 +178,29 @@ export async function recordResolutionRules(c: Queryable, marketId: string, desc
   return r.rowCount ? Number(r.rows[0].version) : null;
 }
 
-/** Record (or refresh) a rejected market with its reasons. One row per distinct reason set. */
-export async function recordRejection(c: Queryable, sourceMarketId: string, issues: readonly Issue[], raw: unknown, observedAt: Date): Promise<void> {
+/**
+ * Record (or refresh) a rejected market with its reasons. One row per distinct reason set.
+ * An existing row is refreshed at most once per `refreshIntervalMs` (default 1 h), so markets rejected
+ * on every 5-minute discovery cycle do not rewrite their row each time.
+ * Returns "inserted", "refreshed" or "unchanged".
+ */
+export async function recordRejection(
+  c: Queryable, sourceMarketId: string, issues: readonly Issue[], raw: unknown, observedAt: Date, refreshIntervalMs = 3_600_000,
+): Promise<"inserted" | "refreshed" | "unchanged"> {
   const codes = [...new Set(issues.map((i) => i.code))].sort();
   if (codes.length === 0) throw new Error("recordRejection requires at least one issue");
-  await c.query(
+  const r = await c.query(
     `INSERT INTO market_rejections (source_market_id, reason_codes, issues, raw, observed_at, last_seen_at)
      VALUES ($1,$2,$3,$4,$5,$5)
      ON CONFLICT (source, source_market_id, reason_codes) DO UPDATE SET
-       last_seen_at = GREATEST(market_rejections.last_seen_at, EXCLUDED.last_seen_at), raw = EXCLUDED.raw, issues = EXCLUDED.issues`,
-    [sourceMarketId, codes, JSON.stringify(issues), JSON.stringify(raw), observedAt],
+       last_seen_at = EXCLUDED.last_seen_at, raw = EXCLUDED.raw, issues = EXCLUDED.issues
+     WHERE market_rejections.last_seen_at IS NULL
+        OR market_rejections.last_seen_at <= EXCLUDED.last_seen_at - ($6 || ' milliseconds')::interval
+     RETURNING (xmax = 0) AS inserted`,
+    [sourceMarketId, codes, JSON.stringify(issues), JSON.stringify(raw), observedAt, String(refreshIntervalMs)],
   );
+  if (!r.rowCount) return "unchanged";
+  return r.rows[0].inserted ? "inserted" : "refreshed";
 }
 
 /**

@@ -86,6 +86,26 @@ export async function failJob(q: Queryable, jobId: string, workerId: string, err
   return r.rows[0].status === "dead" ? "dead" : "requeued";
 }
 
+/**
+ * Graceful hand-back (e.g. on SIGTERM): re-queue immediately without consuming an attempt.
+ * Only the current lease holder can release.
+ */
+export async function releaseJob(q: Queryable, jobId: string, workerId: string): Promise<boolean> {
+  const r = await q.query(
+    `UPDATE jobs SET status = 'queued', run_after = now(), attempts = GREATEST(attempts - 1, 0),
+            locked_by = NULL, locked_until = NULL, updated_at = now()
+     WHERE id = $1 AND locked_by = $2 AND status = 'running'`,
+    [jobId, workerId],
+  );
+  return (r.rowCount ?? 0) === 1;
+}
+
+/** True when a job of this kind is queued or running (used to avoid piling up periodic jobs). */
+export async function hasPendingJob(q: Queryable, kind: string): Promise<boolean> {
+  const r = await q.query(`SELECT 1 FROM jobs WHERE kind = $1 AND status IN ('queued','running') LIMIT 1`, [kind]);
+  return (r.rowCount ?? 0) > 0;
+}
+
 export async function heartbeat(q: Queryable, workerId: string, startedAt: Date, version: string | null, detail: Record<string, unknown> = {}): Promise<void> {
   await q.query(
     `INSERT INTO worker_heartbeats (worker_id, started_at, last_beat_at, version, detail) VALUES ($1,$2,now(),$3,$4)
