@@ -110,3 +110,16 @@ describe("resolution normalisation", () => {
     expect(resolutionFromRecord({ condition_id: "c", status: "proposed", price: "0" }, 1)).toEqual({ ok: true, value: null });
   });
 });
+
+import { structuralHash } from "@tailedge/database";
+describe("structural hash", () => {
+  it("ignores volatile trading fields but not structural ones", () => {
+    const base = { id: "1", question: "Q", closed: false, bestBid: 0.1, volume24hr: 5, outcomePrices: '["0.1","0.9"]', events: [{ id: "e", volume: 1 }] };
+    const ticked = { ...base, bestBid: 0.2, volume24hr: 9, outcomePrices: '["0.2","0.8"]', events: [{ id: "e", volume: 2 }] };
+    expect(structuralHash(ticked)).toBe(structuralHash(base));
+    expect(structuralHash({ ...base, closed: true })).not.toBe(structuralHash(base));
+    expect(structuralHash({ ...base, question: "Q2" })).not.toBe(structuralHash(base));
+    // key order does not matter
+    expect(structuralHash({ question: "Q", id: "1", closed: false })).toBe(structuralHash({ id: "1", closed: false, question: "Q" }));
+  });
+});

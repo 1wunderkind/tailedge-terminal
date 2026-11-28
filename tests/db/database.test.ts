@@ -17,11 +17,11 @@ describe.skipIf(!PG_TEST_URL)("migration runner", () => {
     const db = await freshDatabase();
     try {
       const first = await runMigrations(db.pool, MIGRATIONS_DIR);
-      expect(first.applied).toEqual(["0001_foundation", "0002_fractional_outcomes", "0003_migration_checksums_and_rules_flags"]);
+      expect(first.applied).toEqual(["0001_foundation", "0002_fractional_outcomes", "0003_migration_checksums_and_rules_flags", "0004_market_change_tracking"]);
       const second = await runMigrations(db.pool, MIGRATIONS_DIR);
       expect(second.applied).toEqual([]);
-      expect(second.alreadyApplied).toHaveLength(3);
-      expect(await count(db.pool, "SELECT count(*) AS n FROM schema_migrations WHERE checksum IS NOT NULL")).toBe(3);
+      expect(second.alreadyApplied).toHaveLength(4);
+      expect(await count(db.pool, "SELECT count(*) AS n FROM schema_migrations WHERE checksum IS NOT NULL")).toBe(4);
     } finally {
       await db.dispose();
     }
@@ -31,8 +31,8 @@ describe.skipIf(!PG_TEST_URL)("migration runner", () => {
     const db = await freshDatabase();
     try {
       const [a, b] = await Promise.all([runMigrations(db.pool, MIGRATIONS_DIR), runMigrations(db.pool, MIGRATIONS_DIR)]);
-      expect([...a.applied, ...b.applied].sort()).toEqual(["0001_foundation", "0002_fractional_outcomes", "0003_migration_checksums_and_rules_flags"]);
-      expect(await count(db.pool, "SELECT count(*) AS n FROM schema_migrations")).toBe(3);
+      expect([...a.applied, ...b.applied].sort()).toEqual(["0001_foundation", "0002_fractional_outcomes", "0003_migration_checksums_and_rules_flags", "0004_market_change_tracking"]);
+      expect(await count(db.pool, "SELECT count(*) AS n FROM schema_migrations")).toBe(4);
     } finally {
       await db.dispose();
     }
@@ -79,9 +79,10 @@ describe.skipIf(!PG_TEST_URL)("repositories and jobs", () => {
       return out;
     });
     const res = await upsertAll();
-    expect(res.every((x) => x.ok && x.inserted && x.rulesVersion === 1)).toBe(true);
+    expect(res.map((x) => x.ok && x.action)).toEqual(Array(5).fill("inserted"));
+    expect(res.every((x) => x.ok && x.rulesVersion === 1)).toBe(true);
     const again = await upsertAll();
-    expect(again.every((x) => x.ok && !x.inserted && x.rulesVersion === null)).toBe(true);
+    expect(again.map((x) => x.ok && x.action)).toEqual(Array(5).fill("unchanged"));
     expect(await count(db.pool, "SELECT count(*) AS n FROM markets")).toBe(5);
     expect(await count(db.pool, "SELECT count(*) AS n FROM outcome_tokens")).toBe(10);
     expect(await count(db.pool, "SELECT count(*) AS n FROM market_snapshots")).toBe(5);
@@ -93,10 +94,27 @@ describe.skipIf(!PG_TEST_URL)("repositories and jobs", () => {
     expect((xi.end_date as Date).toISOString()).toBe("2027-01-01T04:59:00.000Z");
   });
 
+  it("ignores volatile-only changes, refreshes hourly, and treats structural changes as changes", async () => {
+    const { m, raw: r } = markets[2]!;
+    const ticked = { ...(r as Record<string, unknown>), bestBid: 0.5, volume24hr: 123, liquidityNum: 1 };
+    const t = (iso: string) => new Date(iso);
+    const quiet = await withTransaction(db.pool, (c) => upsertMarket(c, m, ticked, t("2026-11-28T22:04:05Z")));
+    expect(quiet.ok && quiet.action).toBe("unchanged"); // price tick within the refresh interval: no write
+    const refreshed = await withTransaction(db.pool, (c) => upsertMarket(c, m, ticked, t("2026-11-28T23:05:00Z")));
+    expect(refreshed.ok && refreshed.action).toBe("refreshed"); // > 1 h later: volatile columns + snapshot
+    expect(await count(db.pool, `SELECT count(*) AS n FROM market_snapshots s JOIN markets k ON k.id = s.market_id WHERE k.source_market_id = '${m.marketId}'`)).toBe(2);
+    const closedRaw = { ...(r as Record<string, unknown>), closed: true };
+    const changed = await withTransaction(db.pool, (c) => upsertMarket(c, { ...m, status: { ...m.status, closed: true } }, closedRaw, t("2026-11-28T23:06:00Z")));
+    expect(changed.ok && changed.action).toBe("changed");
+    expect((await db.pool.query(`SELECT closed FROM markets WHERE source_market_id = $1`, [m.marketId])).rows[0].closed).toBe(true);
+  });
+
   it("appends a new immutable rules version when the description changes", async () => {
     const { m, raw: r } = markets[0]!;
     const changed: BinaryMarket = { ...m, description: `${m.description} [clarified]` };
-    const out = await withTransaction(db.pool, (c) => upsertMarket(c, changed, r, new Date("2026-11-28T22:10:00Z")));
+    const changedRaw = { ...(r as Record<string, unknown>), description: changed.description };
+    const out = await withTransaction(db.pool, (c) => upsertMarket(c, changed, changedRaw, new Date("2026-11-28T22:10:00Z")));
+    expect(out.ok && out.action).toBe("changed");
     expect(out.ok && out.rulesVersion).toBe(2);
     await expect(db.pool.query(`UPDATE resolution_rules SET description = 'x'`)).rejects.toThrow(/append-only/);
   });
