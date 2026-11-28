@@ -1,0 +1,9 @@
+{"t":"2026-11-28T23:03:49.518Z","kind":"setup","assets":100,"extra":4}
+{"t":"2026-11-28T23:03:49.998Z","kind":"open","connects":1}
+{"t":"2026-11-28T23:10:30.612Z","kind":"close","code":1005,"reason":"","forced":true}
+{"t":"2026-11-28T23:10:31.434Z","kind":"open","connects":2}
+{"t":"2026-11-28T23:10:31.873Z","kind":"recovered","ms":2354}
+{"t":"2026-11-28T23:13:59.520Z","kind":"dynamic_done","subscribe":{"asset":"65522300783941941195397216501000123212688046781591407741543360908052351838166","snapshotReceived":true,"msAfter":"≤10000","snapshots":1},"unsubscribe":{"asset":"65522300783941941195397216501000123212688046781591407741543360908052351838166","updatesAfterUnsubscribe":0,"windowMs":300000},"startedMs":1795907329519}
+{"t":"2026-11-28T23:17:10.620Z","kind":"close","code":1005,"reason":"","forced":true}
+{"t":"2026-11-28T23:17:11.497Z","kind":"open","connects":3}
+{"t":"2026-11-28T23:17:11.922Z","kind":"recovered","ms":2403}

@@ -1,109 +1,115 @@
 # Engineering Sprint 01 — completion report
 
-Date: 2026-11-28 · Author: Claude Code (cloud session) · Scope: Phase 0 + tested Phase 1 foundation
+Date: 2026-11-28 · Author: Claude Code (cloud session) · Scope: Phase 0 and the tested Phase 1 foundation (mandate §35),
+plus three Sprint 02 research items (book timestamp semantics, historical coverage, WebSocket soak) done in the same session.
 
 ## Executive summary
-- **Blocked:** the session's GitHub credential could not access `1wunderkind/tailedge-terminal`, `weatheredge` or
-  `cryptoedge`. Clone failed (`git ls-remote`: no credentials; `add_repo`: no access). So mandate steps 1–3
-  (clone, read the existing 20 documents, inspect WeatherEdge) and step 25 (push) were **not done**.
-  No other repository was touched.
-- **Done independently of the repo:** full Phase 0 API due diligence against live Polymarket endpoints,
-  real fixtures, historical-coverage findings, **reference-wallet identification and exact reconciliation**,
-  and a tested Phase 1 foundation (TypeScript workspace, quant core, Polymarket adapters, PostgreSQL migration, CI).
-- Work is committed locally on branch `claude/sprint-01-foundation` and delivered as a git bundle, ready to push once access is granted.
+- **Phase 0 done.** Every candidate Polymarket endpoint was validated live, with real fixtures. Material changes since the
+  original architecture work: **Data API v1 retired (2026-11-02)**, Protocol V2 `positionIds`, a per-market fee schedule,
+  and fee-free geopolitics.
+- **Reference wallet verified.** `momom` = `0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a`; the case-study figures reproduce to the dollar.
+  The reproduction depends on a gross per-position "deployed" definition and a selection-biased wallet, so it is **not evidence of skill**.
+- **Phase 1 foundation built and tested.** TypeScript workspace (shared, core, providers), PostgreSQL migrations 0001–0002, 75 tests, CI green on GitHub.
+- **New tail risks found in real data:** rules-driven 50/50 resolutions (a No bought at 0.82 redeemed at 0.50 without the
+  event occurring), fractional payouts (No paid 0.10 or 0.80), and a mark-to-market exit loss in the reference wallet.
+- **Data-path facts measured:** book timestamp = last change (1,897/1,897 cases); WebSocket initial subscription capped at
+  750 assets (silent failure above); unsolicited WebSocket drops about every 15–20 min, recovered automatically.
+- **Nothing provisioned; spend USD 0.** Railway prices verified and a cost projection made from WeatherEdge's measured usage.
 
 ## Repository status
 | Item | Status |
 |---|---|
-| Target repo access | **Not available** in this session (private; Claude GitHub App not installed / not granted) |
-| Branch | `claude/sprint-01-foundation` (local staging repository, root commit; **not pushed**) |
-| Commits | see `git log` in the bundle |
-| Pull request | none (cannot push) |
-| Merge plan | fetch the bundle into the real repo, rebase/merge onto `main`, resolve against existing docs (`PROJECT_STATUS.md`, `CHANGELOG.md`, `.gitignore`, `README.md`, `.env.example`, `docs/DECISION_LOG.md`, `docs/POLYMARKET_API_CONTRACTS.md`, `docs/DATABASE_SCHEMA.md`) |
+| Access | Read access appeared late in the session; push worked after the owner installed the Claude GitHub App |
+| Branch | `claude/sprint-01-foundation`, on top of the 20 original commits on `main`; no history rewritten |
+| Commits | `5240731` code, tests, migrations, CI · `6e16e74` reconciled documentation · final commit: WebSocket report and this report |
+| CI | GitHub Actions run 46201171664: green (npm ci, audit, typecheck, tests, PostgreSQL tests) |
+| Pull request | opened for review against `main` |
+| Visibility | GitHub reports the repository as **public**; the docs describe it as private. Not changed (owner decision) |
+| WeatherEdge / CryptoEdge repos | not accessible to the session; no code reused or modified |
+
+The existing 20 documents were short summaries (≈ 11 KB in total). Each keeps its original text and gains a dated status
+section. `DECISION_LOG.md` and `DEPLOYMENT.md` absorbed the Sprint 01 decision and deployment drafts.
 
 ## API validation matrix
-Full matrix: `docs/PHASE_0_API_VALIDATION.md`. Summary:
+Full matrix: `docs/PHASE_0_API_VALIDATION.md`.
 
 | Area | Docs | Live | Key finding |
 |---|---|---|---|
-| Gamma keyset discovery | ✔ | PASS | 144,804 open markets paginated; 0 duplicates; limit ≤ 100 |
-| Binary structure / ids | ✔ | PASS | v1 `clobTokenIds` vs v2 `positionIds`; both may be present |
-| CLOB `/book`, `/books`, price/mid/spread/tick | ✔ | PASS | bids asc / asks desc; ms timestamp; tick 0.001 exists |
-| CLOB book on closed market | ✔ | PASS (404) | no historical order books |
-| Market WebSocket | ✔ | PASS (25 s) | `book` snapshot, `price_change`, PING/PONG; **no sequence numbers** |
-| Data API v1 | ✔ | 410 | **retired 2026-11-02** |
+| Gamma keyset discovery | ✔ | PASS | 144,804 open markets paginated; 0 duplicates; `limit` ≤ 100 |
+| Binary structure / ids | ✔ | PASS | v1 `clobTokenIds` vs v2 `positionIds`; both may be present; No identified by label |
+| CLOB `/book`, `/books`, price/mid/spread/tick | ✔ | PASS | bids asc / asks desc; `timestamp` = **last change** (verified); tick 0.001 exists |
+| CLOB book on a closed market | ✔ | PASS (404) | no historical order books |
+| Market WebSocket | ✔ | PASS (80 min soak) | `book` snapshot + `price_change` deltas; no sequence numbers; **750-asset initial-subscription cap** |
+| Data API v1 | ✔ | 410 | retired 2026-11-02 |
 | Data API v2 positions/activity/stats/pnl/leaderboard | ✔ | PASS | cursor pagination; snake_case |
-| Data API v2 resolutions/tokens | ✔ | PASS | two resolution schemas; tokens give `final_price` |
-| Data API v2 prices-history / trades | ✔ | PASS | 12 h permanent; nothing for the 2020 AMM era |
-| Fees | ✔ | fields observed | `rate·p(1−p)`; geopolitics fee-free; `/fee-rate` semantics unclear |
-| Rate limits | ✔ | not load-tested | throttling, not rejection |
-| WS reconnect / limits | ✔ | not tested | Sprint 02 |
+| Data API v2 resolutions/tokens | ✔ | PASS | tokens give `final_price`; YES / NO / 50-50 / fractional observed |
+| Data API v2 prices-history / trades | ✔ | PASS | prices from markets ending 2023; trades only for markets closed from ~Dec 2023 |
+| Fees | ✔ | fields observed | `rate · p(1−p)`; geopolitics fee-free; `/fee-rate` units unclear |
+| Rate limits | ✔ | not load-tested | throttling rather than rejection |
 
 ## Application implementation
 | Module | Contents |
 |---|---|
-| `@tailedge/shared` | `ReasonCode` (persisted, append-only), `Issue`, `Result`; `parseSourceTimestamp` (no unit/zone guessing, never "now"); `assessFreshness` |
-| `@tailedge/core` | binary maths (gross/expected return, split-resolution EV, edge, break-even, simple annualisation, full/fractional Kelly, sensitivity grid); Polymarket fee model; book normalisation and quality gates (crossed/locked/empty/invalid/duplicate/off-tick); exact-decimal VWAP walk (notional or share targets, per-level fees, all-in price, depth, insufficient liquidity, research ladder) |
-| `@tailedge/providers` | `HttpClient` (timeouts, retry on 408/425/429/5xx/network, full-jitter backoff, Retry-After, receipt time); `GammaClient.listMarkets` (keyset, dedupe, cursor-loop guard, invalid records retained); `normalizeBinaryMarket` (version-aware ids, label-aligned No token, explicit rejections, null-preserving); `ClobClient` (`/book`, batched `/books` with per-token results); `DataApiClient` (v2 envelope, tokens, resolutions, generic cursor pagination); resolution normalisers |
-| `db/migrations/0001_foundation.sql` | events, markets, market_events, outcome_tokens, market_rejections, market_snapshots, price_history, book_snapshots, book_levels, resolution_rules (append-only versions), market_clarifications, market_outcomes, resolution_audit (append-only), blocked_signals, settings (versioned), jobs (lease + SKIP LOCKED), worker_heartbeats, system_health, audit_log (append-only) |
-| CI | `.github/workflows/ci.yml`: npm ci, audit (high), typecheck, tests, DB tests on a Postgres 16 service |
+| `@tailedge/shared` | persisted reason codes; `Result`; strict source-timestamp parsing (no unit/zone guessing, never "now"); freshness |
+| `@tailedge/core` | binary No maths (EV incl. 50/50, edge, break-even, simple annualisation, Kelly, sensitivity); fee model; book quality gates; exact-decimal VWAP with per-level fees and liquidity reporting |
+| `@tailedge/providers` | HTTP client (timeouts, retry, jittered backoff, Retry-After); Gamma keyset paginator (dedupe, cursor-loop guard); version-aware label-aligned normaliser with explicit rejections and a 50/50-clause flag; CLOB books; confirmation-based `assessBookFreshness`; Data API v2 incl. fractional resolutions; measured WS cap constant |
+| `db/migrations` | 0001 foundation (market data, books, resolution versions, rejections, blocked signals, jobs/leases, health, audit; append-only triggers); 0002 fractional outcomes |
+| CI | npm ci, `npm audit --audit-level=high`, typecheck, tests, PostgreSQL migration and behaviour tests |
 
-Dependencies introduced: runtime `decimal.js` 10.6, `zod` 4.6; dev `typescript` 5.9, `vitest` 5.1, `@types/node` 22. `npm audit`: 0 vulnerabilities.
-Architecture decisions: `docs/DECISION_LOG.md` (D-S01-01 … 11, D-S02-01 … 07).
-Not built yet (by design): apps/web, apps/worker, WebSocket adapter, persistence layer, filters/profiles, Docker images.
+Dependencies: runtime `decimal.js` 10.6, `zod` 4.6; dev `typescript` 5.9, `vitest` 5.1, `@types/node` 22. `npm audit`: 0 vulnerabilities.
+Decisions: `docs/DECISION_LOG.md` (D-S01-01 … 11, D-S02-01 … 07).
 
-## Test results (commands actually executed in this session)
+## Test results (commands executed)
 | Command | Result |
 |---|---|
-| `npm run typecheck` (`tsc --noEmit`, strict + `exactOptionalPropertyTypes` + `noUncheckedIndexedAccess`) | pass, 0 errors |
-| `npm test` (`vitest run`) | **7 files, 65 tests passed, 0 failed, 0 skipped** |
-| `bash scripts/test-db.sh` (PostgreSQL 16.15, throwaway cluster) | pass: migration applies, re-apply rejected, behavioural checks, concurrent SKIP LOCKED claim |
-| `NODE_USE_ENV_PROXY=1 node --experimental-strip-types scripts/smoke-live.ts` | pass (exit 0): 300 markets normalised / 0 rejected, 20/20 batch books, 0 blocking issues, live resolution NO; report in `tests/fixtures/polymarket/smoke-live-report-2026-11-28.json` |
-| CI workflow | **not run** (cannot push) |
+| `npm run typecheck` (strict, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`) | pass |
+| `npm test` | **8 files, 75 tests passed, 0 failed, 0 skipped** |
+| `bash scripts/test-db.sh` (PostgreSQL 16, throwaway cluster) | pass: migrations, re-apply rejected, behavioural SQL tests for 0001 and 0002, concurrent SKIP LOCKED claims |
+| `NODE_USE_ENV_PROXY=1 npm run smoke:live` | pass: 300 markets / 0 rejected, 20/20 batch books, live resolution |
+| GitHub Actions (run 46201171664) | pass, all steps |
 
-Two real bugs were found by tests and fixed: (1) a non-numeric book price made `assessBook`/`sortLevels`
-throw instead of reporting `BOOK_LEVEL_INVALID`; (2) the off-grid final price-history point (`resolution_seconds: 0`) contradicted a uniform-spacing assumption.
+Real bugs found by tests and fixed: non-numeric book prices made `assessBook`/`sortLevels` throw instead of reporting
+`BOOK_LEVEL_INVALID`; a uniform-spacing assumption contradicted by the off-grid final price-history point; resolutions with
+fractional payouts were refused instead of represented.
 
 ## Research findings
-- **Reference wallet verified:** `momom` = `0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a`. The case-study figures reproduce to the dollar
-  using `avg_price × total_size` as "deployed". The "USD 6,557 rewards" is collateral *yield*. Profit on closed
-  positions is 98,099; total realized is 98,998. The **only loss was an election-night exit at 0.75 from a No position whose market later resolved NO**.
-  All 7 open positions (~USD 586k) share the **2027-01-01 deadline**, a correlated geopolitical cluster.
-  Methodology is gross-deployment-based and selection-biased; this is **not evidence of skill**. Details: `docs/research/REFERENCE_WALLET_MOMOM.md`.
-- **Historical data:** outcomes back to 2020; CLOB-era 12 h price history and individual trades; **no historical order books**;
-  fine-grained history expires (1-minute data ≥ 7 days). Historical *executable* backtests are impossible, so prospective archiving is essential.
-  Details: `docs/research/HISTORICAL_DATA_COVERAGE.md`.
-- **Data quality:** 1,173 open markets lack `feeType`; 44 v1 markets lack token ids; 218 lack `endDate`; Gamma `outcomePrices` is `["0","0"]` on old resolved markets;
-  book `timestamp` probably = last change (2.6–25 s lag observed).
-- **Quantitative observation (evidence-based, not a signal):** about 2,543 open Yes/No markets show indicative Yes bids of 1–25¢ with ≥ USD 10k volume.
-  On the Xi Jinping market (politics, fee 0.01) the executable No all-in price at USD 100–1,000 was 0.98713 against a 0.9865 midpoint.
-  Break-even P(Yes) is therefore ≈ 1.29%. At that price, the No buyer needs the true probability below ~1.3% to make money.
+- **Reference wallet** (`docs/research/REFERENCE_WALLET_MOMOM.md`): exact reconciliation. The "USD 6,557 rewards" is collateral
+  *yield*. The only loss was an election-night sale at 0.75 of a No position that later won. All 7 open positions (~USD 586k) expire 2027-01-01.
+- **Historical coverage** (`docs/research/HISTORICAL_DATA_COVERAGE.md`, 376 markets): outcomes available for all;
+  price history for 0 of 136 markets ending 2020–2022 (1 partial), 72% for 2023, 100% for 2024–2026; trades only for markets
+  closed from ~Dec 2023; **10 markets (2.7%) resolved 50/50 and 3 resolved fractionally**.
+- **50/50 clauses**: 10,478 of 78,855 open Yes/No markets (13.3%). Flagged at ingestion for review.
+- **Book timestamp** (`docs/research/BOOK_TIMESTAMP_SEMANTICS.md`): last-change time; freshness now uses confirmation time.
+- **WebSocket** (`docs/research/WEBSOCKET_SOAK.md`): 750-asset initial cap; 3 unsolicited drops in 60 min (≈ 0.8 s reconnect);
+  2.3–2.4 s full recovery; locally maintained books matched REST in every non-race check (390 checks).
+- **Data quality**: 1,173 open markets lack `feeType`; 44 v1 markets lack token ids; 218 lack `endDate`; `zero_fees` is not a geopolitics proxy.
+- **Quantitative observation** (illustrative, not a signal): on the Xi Jinping market (politics, fee 0.01) the executable
+  No all-in price for USD 100–1,000 was 0.98713 against a 0.9865 midpoint, so the break-even P(Yes) was ≈ 1.29%.
 
 ## Infrastructure status
 | Item | Status |
 |---|---|
-| Railway access | **None in this session** (no CLI, no MCP, no token). WeatherEdge Railway project not inspected |
-| Proposed services | web, worker, PostgreSQL in project `tailedge` (EU region): `docs/DEPLOYMENT.md` |
-| Deployment readiness | schema + CI ready; apps, Dockerfiles and migrate runner are Sprint 02 |
-| Cost estimate | owner's allocation 10 / 15 / 10 USD; **Railway prices not verified** |
+| Railway access | via MCP, authenticated as `1wunderkind`; 11 projects; no `tailedge` project |
+| WeatherEdge (read-only) | production, europe-west4; app service from `weatheredge@main` + Postgres 18 (20 GB volume, 5.0 GB used) |
+| Prices (docs.railway.com) | RAM $10/GB-mo, CPU $20/vCPU-mo, volume $0.15/GB-mo, egress $0.05/GB; plan fee credited against usage |
+| WeatherEdge measured cost | ≈ USD 15–19/month (7-day averages; RAM dominates) |
+| TailEdge projection | ≈ USD 19–29/month for web + worker + Postgres (estimate; `docs/DEPLOYMENT.md`) |
 | Resources provisioned | **none** |
 
-## Remaining blockers
-1. GitHub access to `tailedge-terminal` (push) and read access to `weatheredge` / `cryptoedge`. Install the Claude GitHub App on those repos.
-2. Existing 20 docs and AGENTS.md unread, so reconciliation is pending.
-3. Railway credentials/integration for read-only inspection and pricing verification.
-4. Unverified contract points: fee `exponent`, `/fee-rate` units, UMA price encoding beyond "0", book timestamp semantics, WS limits/reconnect, v2 books.
+## Remaining blockers and open questions
+1. WeatherEdge / CryptoEdge repositories are not accessible to the session, so the code reuse audit is still pending.
+2. Repository visibility: public on GitHub vs private in the docs (owner decision).
+3. Whether the USD 35 ceiling includes a share of the Railway subscription fee (owner decision).
+4. Unverified contract points: fee `exponent`, `/fee-rate` units, UMA sentinel `"69"`, V2 (`positionIds`) books, the WS per-connection ceiling above 1,250, and the origin of the WS drops.
 
-## Next sprint (Sprint 02) — prioritised backlog
+## Next sprint (Sprint 02, in progress on `claude/sprint-02-ingestion`)
 | # | Item | Acceptance criteria |
 |---|---|---|
-| 1 | Merge Sprint 01 into the real repo; reconcile docs and AGENTS.md | branch pushed, PR open, CI green, conflicts documented |
-| 2 | WeatherEdge read-only reuse review | reuse/reject list per file named in mandate §4 recorded in `WEATHEREDGE_REUSE_AUDIT.md` |
-| 3 | Persistence layer + migrate runner | idempotent upserts for markets/tokens/rejections/books; migration runner records versions; tests against Postgres |
-| 4 | `apps/worker` discovery job | full-universe discovery every 5 min under a lease; restart test proves no duplicate jobs; heartbeat + health |
-| 5 | WebSocket adapter with REST reconciliation | reconnect with backoff, resubscribe, hash-mismatch triggers REST refresh; 1-hour soak test logged |
-| 6 | Book freshness semantics | experiment confirming/refuting "timestamp = last change"; freshness gate based on the result |
-| 7 | Category classification from event tags | every Yes/No market gets a category or `unknown` with reason |
-| 8 | Filter profiles (mandate §12), versioned in `settings` | deterministic price/duration/volume/spread filters; failing markets inspectable with reasons |
-| 9 | Historical coverage scan by creation year | table of first available price/trade per year in `HISTORICAL_DATA_COVERAGE.md` |
-| 10 | Dockerfiles + Railway plan with verified pricing | images build locally; cost estimate from Railway's published pricing; approval request |
+| 1 | `@tailedge/database` | migration runner with checksums and advisory lock; change-driven idempotent upserts; job leases; tests on real PostgreSQL (**done on the branch**) |
+| 2 | `apps/worker` discovery | full-universe discovery every 5 min under a lease; out-of-scope categories counted, not stored; restart test proves no duplicate jobs or rows; heartbeat + `/health` |
+| 3 | WebSocket adapter | requirements in `WEBSOCKET_SOAK.md` §5; tests with a fake socket; 1-hour soak through the adapter |
+| 4 | Book archiving for candidates | REST/WS snapshots for filtered candidates within the storage budget |
+| 5 | Category classification from event tags | every Yes/No market gets a category or `unknown` with a reason |
+| 6 | Filter profiles (mandate §12), versioned in `settings` | failing markets inspectable with reasons |
+| 7 | Phase 2 scanner (`apps/web`) | command center with measured counts; scanner over persisted data; blocked reasons visible |
+| 8 | Dockerfiles + provisioning request | images build; cost check against `DEPLOYMENT.md`; explicit owner approval before any paid resource |
