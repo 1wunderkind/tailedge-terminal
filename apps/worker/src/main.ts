@@ -5,8 +5,9 @@
  */
 import { fileURLToPath } from "node:url";
 import { createPool, runMigrations } from "@tailedge/database";
-import { GammaClient } from "@tailedge/providers";
+import { ClobClient, GammaClient } from "@tailedge/providers";
 import { loadConfig } from "./config.ts";
+import { runBookRefresh } from "./books.ts";
 import { assertDataMode } from "./data-mode.ts";
 import { demoGammaFetch } from "./demo.ts";
 import { runDiscovery } from "./discovery.ts";
@@ -34,6 +35,9 @@ async function main(): Promise<void> {
       : { baseUrl: cfg.GAMMA_BASE_URL },
   );
 
+  // Books come from the live CLOB only; demo mode has no book source and therefore no book job.
+  const clob = cfg.SCANNER_MODE === "live" ? new ClobClient({}) : null;
+
   const runner = new JobRunner({
     pool,
     workerId: cfg.WORKER_ID,
@@ -41,13 +45,24 @@ async function main(): Promise<void> {
     leaseMs: cfg.JOB_LEASE_MS,
     pollIntervalMs: cfg.POLL_INTERVAL_MS,
     heartbeatIntervalMs: cfg.HEARTBEAT_INTERVAL_MS,
-    periodic: [{ kind: "discover", intervalMs: cfg.DISCOVERY_INTERVAL_S * 1000 }],
+    periodic: [
+      { kind: "discover", intervalMs: cfg.DISCOVERY_INTERVAL_S * 1000 },
+      ...(clob ? [{ kind: "books", intervalMs: cfg.BOOKS_INTERVAL_S * 1000 }] : []),
+    ],
     handlers: {
       discover: async (job, keepAlive) => {
         const r = await runDiscovery({ pool, gamma, excludeCategories: cfg.DISCOVERY_EXCLUDE_CATEGORIES, maxPages: cfg.DISCOVERY_MAX_PAGES, jobId: job.id, keepAlive });
         log("discovery_finished", { ...r });
         if (!r.complete) throw new Error(`Discovery incomplete after ${r.pages} pages`);
       },
+      ...(clob
+        ? {
+            books: async (_job, keepAlive) => {
+              const r = await runBookRefresh({ pool, clob, maxCandidates: cfg.BOOKS_MAX_CANDIDATES, archiveIntervalMs: cfg.BOOKS_ARCHIVE_INTERVAL_S * 1000, keepAlive });
+              log("books_finished", { ...r });
+            },
+          }
+        : {}),
     },
     log,
   });

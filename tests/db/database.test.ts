@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
-  claimJob, completeJob, enqueueJob, extendLease, failJob, insertBookSnapshot, MigrationError, outcomeTokenIds,
+  claimJob, completeJob, enqueueJob, extendLease, failJob, insertBookSnapshot, loadMigrations, MigrationError, outcomeTokenIds,
   recordRejection, runMigrations, upsertMarket, withTransaction, type Pool,
 } from "@tailedge/database";
 import { GammaMarketSchema, normalizeBinaryMarket, normalizeClobBook, type BinaryMarket } from "@tailedge/providers";
@@ -13,15 +13,20 @@ const raw = (name: string): unknown => JSON.parse(readFileSync(new URL(`../fixtu
 const count = async (pool: Pool, sql: string) => Number((await pool.query(sql)).rows[0].n);
 
 describe.skipIf(!PG_TEST_URL)("migration runner", () => {
+  const ALL = loadMigrations(MIGRATIONS_DIR).map((m) => m.version);
+  it("ships migrations in contiguous order from 0001", () => {
+    expect(ALL.map((v) => Number(v.slice(0, 4)))).toEqual(ALL.map((_, i) => i + 1));
+  });
+
   it("applies all migrations once, is a no-op on re-run, and records checksums", async () => {
     const db = await freshDatabase();
     try {
       const first = await runMigrations(db.pool, MIGRATIONS_DIR);
-      expect(first.applied).toEqual(["0001_foundation", "0002_fractional_outcomes", "0003_migration_checksums_and_rules_flags", "0004_market_change_tracking"]);
+      expect(first.applied).toEqual(ALL);
       const second = await runMigrations(db.pool, MIGRATIONS_DIR);
       expect(second.applied).toEqual([]);
-      expect(second.alreadyApplied).toHaveLength(4);
-      expect(await count(db.pool, "SELECT count(*) AS n FROM schema_migrations WHERE checksum IS NOT NULL")).toBe(4);
+      expect(second.alreadyApplied).toHaveLength(ALL.length);
+      expect(await count(db.pool, "SELECT count(*) AS n FROM schema_migrations WHERE checksum IS NOT NULL")).toBe(ALL.length);
     } finally {
       await db.dispose();
     }
@@ -31,8 +36,8 @@ describe.skipIf(!PG_TEST_URL)("migration runner", () => {
     const db = await freshDatabase();
     try {
       const [a, b] = await Promise.all([runMigrations(db.pool, MIGRATIONS_DIR), runMigrations(db.pool, MIGRATIONS_DIR)]);
-      expect([...a.applied, ...b.applied].sort()).toEqual(["0001_foundation", "0002_fractional_outcomes", "0003_migration_checksums_and_rules_flags", "0004_market_change_tracking"]);
-      expect(await count(db.pool, "SELECT count(*) AS n FROM schema_migrations")).toBe(4);
+      expect([...a.applied, ...b.applied].sort()).toEqual(ALL);
+      expect(await count(db.pool, "SELECT count(*) AS n FROM schema_migrations")).toBe(ALL.length);
     } finally {
       await db.dispose();
     }

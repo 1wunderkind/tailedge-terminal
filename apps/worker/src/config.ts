@@ -20,6 +20,11 @@ export const ConfigSchema = z.object({
   DISCOVERY_EXCLUDE_CATEGORIES: csv.default(["sports"]),
   /** Safety bound on pages per discovery run (Gamma had 1,449 pages of 100 on 2026-11-28). */
   DISCOVERY_MAX_PAGES: z.coerce.number().int().min(1).default(3000),
+  BOOKS_INTERVAL_S: z.coerce.number().int().min(60).default(300),
+  /** Upper bound on candidate No books fetched per refresh (POST /books takes 500 per request). */
+  BOOKS_MAX_CANDIDATES: z.coerce.number().int().min(1).max(20_000).default(3000),
+  /** Archive a token's book into book_snapshots at most this often. */
+  BOOKS_ARCHIVE_INTERVAL_S: z.coerce.number().int().min(60).default(3600),
   WORKER_ID: z.string().min(1).default(`${hostname()}-${process.pid}`),
   HEALTH_PORT: z.coerce.number().int().min(0).max(65535).default(8081),
   JOB_LEASE_MS: z.coerce.number().int().min(10_000).default(120_000),
