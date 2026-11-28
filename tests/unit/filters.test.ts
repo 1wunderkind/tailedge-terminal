@@ -38,7 +38,12 @@ describe("deterministic research filter (default@1)", () => {
 
   it("without a usable book, price and spread are not evaluated (no invented prices)", () => {
     expect(codes({ bookUsable: false })).toEqual(["FILTER_NO_BOOK"]);
-    expect(codes({ executableNoPrice: null })).toEqual(["FILTER_NO_BOOK"]);
+    expect(codes({ bookUsable: false, executableNoPrice: 0.5 })).toEqual(["FILTER_NO_BOOK"]);
+  });
+
+  it("a usable book that cannot fill the notional is insufficient liquidity; unknown fees are reported once", () => {
+    expect(codes({ executableNoPrice: null })).toEqual(["INSUFFICIENT_LIQUIDITY"]);
+    expect(codes({ executableNoPrice: null, feesEnabled: null })).toEqual(["FILTER_FEES_UNKNOWN"]);
   });
 
   it("collects all failures at once", () => {

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* TailEdge terminal palette: restrained, dark, high information density. */
+@theme {
+  --color-ink: #0b0f14;
+  --color-panel: #111821;
+  --color-line: #1f2a36;
+  --color-muted: #7d8b99;
+  --color-text: #d7dee6;
+  --color-accent: #5fb3ff;
+  --color-good: #48c78e;
+  --color-warn: #e6b450;
+  --color-bad: #f2665a;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+html, body {
+  background: var(--color-ink);
+  color: var(--color-text);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.grid th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-line);
+  padding: 6px 8px;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: var(--color-panel);
+}
+table.grid td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 5px 8px;
+  vertical-align: top;
+}
+table.grid tr:hover td {
+  background: #15202b;
+}

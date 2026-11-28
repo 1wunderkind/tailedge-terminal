@@ -78,8 +78,12 @@ export function evaluateFilter(p: FilterProfile, m: FilterInput, nowMs: number):
   }
   if (m.volumeUsdc === null || m.volumeUsdc < p.minVolumeUsdc) failures.push(issue(ReasonCode.FILTER_VOLUME_BELOW_MIN, "Volume below profile minimum or unknown", "error", { volume: m.volumeUsdc }));
   if (m.feesEnabled === null) failures.push(issue(ReasonCode.FILTER_FEES_UNKNOWN, "Fee configuration unknown"));
-  if (!m.bookUsable || m.executableNoPrice === null) {
+  if (!m.bookUsable) {
     failures.push(issue(ReasonCode.FILTER_NO_BOOK, "No usable, confirmed order book for the No token"));
+  } else if (m.executableNoPrice === null) {
+    // A usable book without an all-in price: either fees are unknown (already reported above) or the
+    // visible depth cannot fill the profile's notional.
+    if (m.feesEnabled !== null) failures.push(issue(ReasonCode.INSUFFICIENT_LIQUIDITY, "Visible depth cannot fill the profile notional"));
   } else {
     if (m.executableNoPrice < p.minNoPrice || m.executableNoPrice > p.maxNoPrice) {
       failures.push(issue(ReasonCode.FILTER_NO_PRICE_OUT_OF_RANGE, `Executable No price ${m.executableNoPrice.toFixed(4)} outside range`, "error", { price: m.executableNoPrice }));
