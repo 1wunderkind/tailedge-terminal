@@ -1,0 +1,2 @@
+# Reuse audit
+Reference https://github.com/1wunderkind/weatheredge . Prior inspection: packages/providers/src/polymarket/{gamma,clob,mapper}.ts, packages/core/src/{vwap,paper}.ts, apps/web/src/server/runtime.ts, docs/ARCHITECTURE.md. Adapt REST/WS, VWAP, lifecycle, health, SQL and sidebar. Replace weather-specific parser and probability model. Retain warm-up plus coverage gate; reject missing source timestamps rather than substituting now. Stop simulated transactions on DB failure. Extend historical retention. Copy independently, never modify source project.
