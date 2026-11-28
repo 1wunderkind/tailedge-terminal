@@ -1,0 +1,27 @@
+{
+  "name": "tailedge-terminal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TailEdge Terminal - quantitative prediction-market research and paper trading (research only, no real-money execution).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit packages",
+    "test:integration": "vitest run tests/integration",
+    "test:db": "bash scripts/test-db.sh",
+    "smoke:live": "node --experimental-strip-types scripts/smoke-live.ts",
+    "check": "npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
