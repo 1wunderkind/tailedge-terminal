@@ -103,4 +103,8 @@ its initial 750 + dynamic batches. 10 random books reconciled against REST per m
    after a short grace period (e.g. 2 s) and treat a persisting difference as divergence (re-seed from REST, record a data-quality event).
 
 ### Re-run after the fix (10 min, 1,000 assets)
-Re-run in progress (started 2026-11-29 ~00:49 UTC); results will be added here.
+00:49–00:59 UTC: 470,289 messages, 937,404 deltas, **0 dropped**, 0 disconnects (so the recovery path was not exercised
+live; it is covered by unit tests and the targeted `ws-resubscribe.ts` test), 0 parse errors, all 1,000 assets confirmed at the end.
+REST checks: 83 match, 5 REST-newer races, **2 divergent** (1 level each; one with identical hashes). The 5 races all came from
+one reconciliation pass (REST 3–19 s ahead in 5 of 10 checks), suggesting a short burst of WebSocket lag.
+Divergence diagnosis with level-level samples: in progress.
