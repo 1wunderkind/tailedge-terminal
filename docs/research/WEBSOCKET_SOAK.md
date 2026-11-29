@@ -107,4 +107,12 @@ its initial 750 + dynamic batches. 10 random books reconciled against REST per m
 live; it is covered by unit tests and the targeted `ws-resubscribe.ts` test), 0 parse errors, all 1,000 assets confirmed at the end.
 REST checks: 83 match, 5 REST-newer races, **2 divergent** (1 level each; one with identical hashes). The 5 races all came from
 one reconciliation pass (REST 3–19 s ahead in 5 of 10 checks), suggesting a short burst of WebSocket lag.
-Divergence diagnosis with level-level samples: in progress.
+### Divergence diagnosis (15 min, 01:00–01:15 UTC, level samples logged)
+135 match, 3 REST-newer and 1 REST-older races, **0 divergent**, 0 dropped deltas. The races' samples are ordinary timing:
+the same level seen a few to a few hundred ms apart, e.g. ask 0.52 size 1,206.63 (WS) vs 1,211.63 (REST, 116 ms later),
+or a bid level just added on REST.
+
+**Status:** across all adapter runs, 3 same-timestamp mismatches in ~1,240 comparisons (~0.24%), each one level, none captured
+with level detail. Cause **not established** (candidates: a delta the adapter mis-applied, or REST/WS serving slightly different
+states for the same timestamp). Mitigation, required for the worker integration: periodic REST reconciliation with a grace-period
+re-check; on a persisting difference, re-seed the asset from REST and record a data-quality event. Level samples are now logged.
