@@ -69,3 +69,38 @@ Consistent with `docs/research/BOOK_TIMESTAMP_SEMANTICS.md`.
 5. Send `PING` every 10 s; treat a missing `PONG` for > 30 s as a dead connection.
 6. Confirmation time per asset = last snapshot/delta on a live connection, feeding `assessBookFreshness()`.
 7. Periodic REST reconciliation on a rotating sample; on a non-race mismatch, re-seed from REST and record a data-quality event.
+
+## 6. Live soak of the production adapter (`MarketStream`), 2026-11-28/29
+Script: `scripts/research/ws-adapter-soak.ts`. Data: `docs/research/data/ws-adapter-soak-60min-*`.
+1,000 assets (both outcomes of the top-volume Yes/No v1 markets), i.e. **above the 750 initial cap**, so the adapter used
+its initial 750 + dynamic batches. 10 random books reconciled against REST per minute with `compareWithRest`.
+
+| Metric | Result (60 min) |
+|---|---|
+| Messages / deltas applied | 2,733,132 (≈ 745/s) / 5,453,518 |
+| Deltas dropped (no snapshot) | **0** |
+| Snapshots | 5,974 (all 1,000 confirmed at the first per-minute sample) |
+| Unsolicited closes | 1 (code 1006, at +22 min); reconnect after 347 ms backoff |
+| REST checks: match / REST-newer race / REST-older race / divergent | **542 / 27 / 5 / 1** (+2 REST errors, 13 checks on unconfirmed assets) |
+| Race timing | REST-newer median 696 ms; one outlier 19.5 min; REST-older ≤ 26 ms |
+
+### Findings that changed the adapter
+1. **After the reconnect, 26 of 1,000 assets never received a snapshot** and stayed unconfirmed for the remaining 37 min.
+   The adapter's re-requests (plain dynamic `subscribe`) were answered with the text frame **`NO NEW ASSETS`**.
+   A targeted test (`scripts/research/ws-resubscribe.ts`) established the server behaviour:
+   - dynamic `subscribe` for an already-subscribed asset → `NO NEW ASSETS`, **no snapshot**;
+   - `unsubscribe` then `subscribe` → **fresh snapshot**;
+   - `subscribe` for a closed market's token → an empty `[]` frame (no book).
+
+   Whether the 26 were markets that closed during the hour (consistent with `[]`) or snapshots lost on reconnect could not be
+   determined afterwards. The adapter now handles both: re-requests use unsubscribe + subscribe (up to 3 times), then the asset
+   is reported **once** as `snapshots_unavailable` (previously a "missing" event every 15 s: 298 events) so the consumer can
+   check REST (404 = no book). Plain-text frames are counted as server notices, not parse errors (the 3 "parse errors" were these).
+2. **One divergent check with identical hashes** (REST and WS agreed on hash and timestamp but differed by one level). Not explained;
+   1 in 575 comparisons. The levels were not logged, so the next soak must log differing levels.
+3. **One REST-newer race with a 19.5-minute gap** between the two last-change times. A single comparison cannot tell a change that
+   landed just before the REST read from a missed delta. Requirement for the worker integration: on `race_rest_newer`, re-compare
+   after a short grace period (e.g. 2 s) and treat a persisting difference as divergence (re-seed from REST, record a data-quality event).
+
+### Re-run after the fix (10 min, 1,000 assets)
+Re-run in progress (started 2026-11-29 ~00:49 UTC); results will be added here.
