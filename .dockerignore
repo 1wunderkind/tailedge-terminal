@@ -1,0 +1,13 @@
+**/node_modules
+**/.next
+.git
+.github
+**/*.log
+docs
+tests/unit
+tests/integration
+tests/db
+scripts
+coverage
+.env
+.env.*
