@@ -18,7 +18,8 @@
 - Discovery: 143,096–143,670 open markets per cycle in 68 s – 3 min 42 s; 24,403 persisted (sports excluded by default: ~115k).
   After the first cycle, 99.5–100% of markets cause no write (one cycle saw 12% genuine changes). Database: 208 MB.
 - Rejected structures: ~3,550 (mostly non-Yes/No outcomes); 999 persisted markets carry a 50/50 clause.
-- Candidate books: 2,165 No books fetched in 3.7 s per refresh; 0 blocking issues.
+- Candidate books: 2,165 No books fetched in 3.7 s per refresh; 0 blocking issues. 83–90% of books change state within
+  5 minutes; hourly archiving held (0 re-archived in the next two refreshes).
 - Scanner (`default@1`, all-in executable No for USD 100): 835 unverified candidates, 1,925 rejected with reasons.
   No forecasts exist, so no market is presented as positive expected value.
 
@@ -33,7 +34,9 @@ category classification from event tags, versioned filter profiles in `settings`
 - Tail risks found in real data: rules-driven 50/50 resolutions and fractional payouts.
 - CLOB book timestamp = last change (verified); WebSocket initial subscription capped at 750 assets (measured).
 - WebSocket soak (research script, 60 + 20 min): ≈ 3 unsolicited drops/hour, ≈ 0.8 s reconnect, no unexplained divergence in 390 REST checks.
-  Adapter soak (1,000 assets, 60 min): WS_ADAPTER_SOAK_PENDING
+  Adapter soak (1,000 assets, 60 min): 5.45 M deltas, 0 dropped, 1 drop/reconnect; REST checks 542 match / 32 races / 1 divergent.
+  It exposed a recovery gap (re-subscribing an already-subscribed asset is a no-op: `NO NEW ASSETS`), now fixed with
+  unsubscribe + subscribe; see `docs/research/WEBSOCKET_SOAK.md` §6.
 
 ## Infrastructure
 No TailEdge Railway resources. Spend: USD 0. Railway reachable via MCP; WeatherEdge inspected read-only. Railway prices verified;

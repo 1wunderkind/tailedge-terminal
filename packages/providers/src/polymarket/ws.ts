@@ -55,6 +55,8 @@ export type StreamEvent =
   | { readonly type: "reconnect_scheduled"; readonly inMs: number; readonly attempt: number }
   | { readonly type: "snapshot"; readonly assetId: string }
   | { readonly type: "snapshots_missing"; readonly assetIds: readonly string[]; readonly rerequested: boolean }
+  | { readonly type: "snapshots_unavailable"; readonly assetIds: readonly string[] }
+  | { readonly type: "server_notice"; readonly text: string }
   | { readonly type: "pong_timeout"; readonly silentMs: number }
   | { readonly type: "parse_error"; readonly sample: string };
 
@@ -68,6 +70,8 @@ interface AssetState {
   snapshotConnection: number | null;
   snapshotRequestedAt: number | null;
   snapshotRetries: number;
+  /** Snapshot could not be obtained on this connection after all retries (reset on reconnect or snapshot). */
+  unavailable: boolean;
   droppedDeltas: number;
   lastMessageAt: number | null;
 }
@@ -80,6 +84,9 @@ const PriceChangeEvent = z.looseObject({
   price_changes: z.array(z.looseObject({ asset_id: z.string(), price: z.string(), size: z.string(), side: z.enum(["BUY", "SELL"]), hash: z.string().nullish() })),
 });
 const TickSizeEvent = z.looseObject({ event_type: z.literal("tick_size_change"), asset_id: z.string(), new_tick_size: z.string() });
+
+/** Snapshot re-requests (unsubscribe + subscribe) before an asset is reported unavailable. */
+export const MAX_SNAPSHOT_RETRIES = 3;
 
 /** Canonical decimal key for a price level. */
 export const priceKey = (p: string): string => new Decimal(p).toString();
@@ -96,7 +103,7 @@ export class MarketStream {
   private timers: ReturnType<typeof setTimeout>[] = [];
   private pingTimer: ReturnType<typeof setInterval> | null = null;
   private forcedClose = false;
-  readonly counters = { messages: 0, snapshots: 0, deltas: 0, droppedDeltas: 0, unsolicitedCloses: 0, reconnects: 0, parseErrors: 0 };
+  readonly counters = { messages: 0, snapshots: 0, deltas: 0, droppedDeltas: 0, unsolicitedCloses: 0, reconnects: 0, parseErrors: 0, serverNotices: 0 };
 
   constructor(opts: MarketStreamOptions = {}) {
     this.o = {
@@ -189,7 +196,7 @@ export class MarketStream {
 
   // ---------------------------------------------------------------- internals
   private emptyState(): AssetState {
-    return { bids: new Map(), asks: new Map(), tickSize: null, lastChange: null, hash: null, snapshotConnection: null, snapshotRequestedAt: null, snapshotRetries: 0, droppedDeltas: 0, lastMessageAt: null };
+    return { bids: new Map(), asks: new Map(), tickSize: null, lastChange: null, hash: null, snapshotConnection: null, snapshotRequestedAt: null, snapshotRetries: 0, unavailable: false, droppedDeltas: 0, lastMessageAt: null };
   }
 
   private connect(): void {
@@ -206,7 +213,7 @@ export class MarketStream {
       this.lastLivenessAt = this.o.now();
       this.o.onEvent({ type: "open", connection: conn });
       const ids = [...this.assets.keys()];
-      for (const s of this.assets.values()) { s.snapshotConnection = null; s.snapshotRetries = 0; }
+      for (const s of this.assets.values()) { s.snapshotConnection = null; s.snapshotRetries = 0; s.unavailable = false; }
       const initial = ids.slice(0, this.o.initialBatchMax);
       sock.send(JSON.stringify({ assets_ids: initial, type: "market" }));
       this.markRequested(initial);
@@ -247,21 +254,48 @@ export class MarketStream {
     }
   }
 
+  /**
+   * Recover missing snapshots. Measured 2026-11-29: a dynamic `subscribe` for an asset the server already
+   * counts as subscribed is answered with the text frame "NO NEW ASSETS" and no snapshot, whereas
+   * `unsubscribe` followed by `subscribe` delivers a fresh snapshot. A closed market's token is answered
+   * with an empty `[]` frame (no book). After `maxSnapshotRetries` the asset is marked unavailable and
+   * reported once (consumers should check REST: a 404 means the market has no book any more).
+   */
   private scheduleSnapshotCheck(): void {
     this.later(() => {
       if (!this.connected) return;
       const now = this.o.now();
       const missing = [...this.assets.entries()]
-        .filter(([, s]) => s.snapshotConnection !== this.connection && s.snapshotRequestedAt !== null && now - s.snapshotRequestedAt >= this.o.snapshotTimeoutMs)
+        .filter(([, s]) => !s.unavailable && s.snapshotConnection !== this.connection && s.snapshotRequestedAt !== null && now - s.snapshotRequestedAt >= this.o.snapshotTimeoutMs)
         .map(([id]) => id);
       if (missing.length) {
-        const retry = missing.filter((id) => this.assets.get(id)!.snapshotRetries < 3);
+        const retry = missing.filter((id) => this.assets.get(id)!.snapshotRetries < MAX_SNAPSHOT_RETRIES);
+        const exhausted = missing.filter((id) => !retry.includes(id));
         for (const id of retry) this.assets.get(id)!.snapshotRetries++;
-        if (retry.length) this.sendDynamic(retry);
-        this.o.onEvent({ type: "snapshots_missing", assetIds: missing, rerequested: retry.length > 0 });
+        if (retry.length) {
+          this.resubscribe(retry);
+          this.o.onEvent({ type: "snapshots_missing", assetIds: retry, rerequested: true });
+        }
+        if (exhausted.length) {
+          for (const id of exhausted) this.assets.get(id)!.unavailable = true;
+          this.o.onEvent({ type: "snapshots_unavailable", assetIds: exhausted });
+        }
       }
       this.scheduleSnapshotCheck();
     }, this.o.snapshotTimeoutMs);
+  }
+
+  /** unsubscribe + subscribe: the only re-request that makes the server send a fresh snapshot. */
+  private resubscribe(ids: readonly string[]): void {
+    for (let i = 0; i < ids.length; i += this.o.dynamicBatchMax) {
+      this.socket?.send(JSON.stringify({ operation: "unsubscribe", assets_ids: ids.slice(i, i + this.o.dynamicBatchMax) }));
+    }
+    this.sendDynamic(ids);
+  }
+
+  /** Assets whose snapshot could not be obtained on the current connection after all retries. */
+  unavailableAssets(): string[] {
+    return [...this.assets.entries()].filter(([, s]) => s.unavailable).map(([id]) => id);
   }
 
   private onMessage(raw: string, conn: number): void {
@@ -269,6 +303,13 @@ export class MarketStream {
     const now = this.o.now();
     this.lastLivenessAt = now;
     if (raw === "PONG") return;
+    const trimmed = raw.trimStart();
+    if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+      // Plain-text server frames such as "NO NEW ASSETS" are notices, not malformed data.
+      this.counters.serverNotices++;
+      this.o.onEvent({ type: "server_notice", text: raw.slice(0, 120) });
+      return;
+    }
     let parsed: unknown;
     try {
       parsed = JSON.parse(raw);
@@ -295,6 +336,7 @@ export class MarketStream {
       s.lastChange = ts.value;
       s.hash = b.data.hash ?? null;
       s.snapshotConnection = conn;
+      s.unavailable = false;
       s.lastMessageAt = now;
       this.counters.snapshots++;
       this.o.onEvent({ type: "snapshot", assetId: b.data.asset_id });
@@ -392,14 +434,17 @@ export class MarketStream {
   }
 }
 
+/** One differing level: side, canonical price, and the size each source reports (null = level absent). */
+export interface LevelDiff { readonly side: "bids" | "asks"; readonly price: string; readonly ws: string | null; readonly rest: string | null }
+
 export type ReconciliationResult =
   | { readonly kind: "match" }
   /** REST observed a later book state than the last WS update applied (WS will catch up). */
-  | { readonly kind: "race_rest_newer"; readonly dtMs: number; readonly differingLevels: number }
+  | { readonly kind: "race_rest_newer"; readonly dtMs: number; readonly differingLevels: number; readonly sample: readonly LevelDiff[] }
   /** REST observed an earlier state than WS already applied. */
-  | { readonly kind: "race_rest_older"; readonly dtMs: number; readonly differingLevels: number }
+  | { readonly kind: "race_rest_older"; readonly dtMs: number; readonly differingLevels: number; readonly sample: readonly LevelDiff[] }
   /** Same last-change time but different levels: a genuine divergence; re-seed from REST. */
-  | { readonly kind: "divergent"; readonly differingLevels: number; readonly hashEqual: boolean };
+  | { readonly kind: "divergent"; readonly differingLevels: number; readonly hashEqual: boolean; readonly sample: readonly LevelDiff[] };
 
 /**
  * Compare a WebSocket-maintained book with a REST snapshot of the same asset (canonical price keys).
@@ -407,18 +452,23 @@ export type ReconciliationResult =
  * difference counts as divergence. (Soak, 2026-11-28: 9 races and 0 divergences in 390 checks.)
  */
 export function compareWithRest(ws: BookSnapshot, rest: BookSnapshot): ReconciliationResult {
-  let differing = 0;
+  const diffs: LevelDiff[] = [];
   for (const side of ["bids", "asks"] as const) {
-    const a = new Map(ws.book[side].map((l) => [priceKey(l.price), new Decimal(l.size)]));
-    const b = new Map(rest.book[side].map((l) => [priceKey(l.price), new Decimal(l.size)]));
-    for (const [p, sz] of b) if (!a.get(p)?.equals(sz)) differing++;
-    for (const p of a.keys()) if (!b.has(p)) differing++;
+    const a = new Map(ws.book[side].map((l) => [priceKey(l.price), l.size]));
+    const b = new Map(rest.book[side].map((l) => [priceKey(l.price), l.size]));
+    for (const [p, sz] of b) {
+      const w = a.get(p);
+      if (w === undefined || !new Decimal(w).equals(new Decimal(sz))) diffs.push({ side, price: p, ws: w ?? null, rest: sz });
+    }
+    for (const [p, sz] of a) if (!b.has(p)) diffs.push({ side, price: p, ws: sz, rest: null });
   }
-  if (differing === 0) return { kind: "match" };
+  if (diffs.length === 0) return { kind: "match" };
+  const differing = diffs.length;
+  const sample = diffs.slice(0, 5); // enough to diagnose without logging whole books
   const dt = rest.sourceTimestamp.epochMs - ws.sourceTimestamp.epochMs;
-  if (dt > 0) return { kind: "race_rest_newer", dtMs: dt, differingLevels: differing };
-  if (dt < 0) return { kind: "race_rest_older", dtMs: -dt, differingLevels: differing };
-  return { kind: "divergent", differingLevels: differing, hashEqual: ws.hash !== null && ws.hash === rest.hash };
+  if (dt > 0) return { kind: "race_rest_newer", dtMs: dt, differingLevels: differing, sample };
+  if (dt < 0) return { kind: "race_rest_older", dtMs: -dt, differingLevels: differing, sample };
+  return { kind: "divergent", differingLevels: differing, hashEqual: ws.hash !== null && ws.hash === rest.hash, sample };
 }
 
 function detach(s: SocketLike): void {

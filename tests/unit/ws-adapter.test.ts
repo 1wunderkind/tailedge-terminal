@@ -228,8 +228,61 @@ describe("REST reconciliation", () => {
 
   it("classifies differences by last-change time", () => {
     const changed = r.book.bids.slice(1); // best bid missing on the WS side
-    expect(compareWithRest(withBids(changed, r.sourceTimestamp.epochMs - 50), r)).toEqual({ kind: "race_rest_newer", dtMs: 50, differingLevels: 1 });
-    expect(compareWithRest(withBids(changed, r.sourceTimestamp.epochMs + 20), r)).toEqual({ kind: "race_rest_older", dtMs: 20, differingLevels: 1 });
+    expect(compareWithRest(withBids(changed, r.sourceTimestamp.epochMs - 50), r)).toMatchObject({ kind: "race_rest_newer", dtMs: 50, differingLevels: 1, sample: [{ side: "bids", price: "0.986", ws: null, rest: "2238.22" }] });
+    expect(compareWithRest(withBids(changed, r.sourceTimestamp.epochMs + 20), r)).toMatchObject({ kind: "race_rest_older", dtMs: 20, differingLevels: 1 });
     expect(compareWithRest(withBids(changed, r.sourceTimestamp.epochMs), r)).toMatchObject({ kind: "divergent", differingLevels: 1, hashEqual: true });
+  });
+});
+
+describe("MarketStream snapshot recovery (measured server behaviour, 2026-11-29)", () => {
+  it("re-requests a missing snapshot with unsubscribe + subscribe, not a no-op subscribe", () => {
+    const s = make({ snapshotTimeoutMs: 15_000 });
+    s.subscribe(["A"]);
+    s.start();
+    sockets[0]!.open();
+    vi.advanceTimersByTime(15_000);
+    expect(sockets[0]!.subscribeMessages().slice(1)).toEqual([
+      { operation: "unsubscribe", assets_ids: ["A"] },
+      { operation: "subscribe", assets_ids: ["A"] },
+    ]);
+    sockets[0]!.push(book("A", "1795903263008", [["0.5", "1"]], [["0.6", "1"]]));
+    expect(s.unconfirmedAssets()).toEqual([]);
+  });
+
+  it("treats 'NO NEW ASSETS' and an empty [] frame as notices, not parse errors", () => {
+    const s = make();
+    s.subscribe(["A"]);
+    s.start();
+    sockets[0]!.open();
+    sockets[0]!.push("NO NEW ASSETS");
+    sockets[0]!.push([]);
+    expect(s.counters.parseErrors).toBe(0);
+    expect(s.counters.serverNotices).toBe(1);
+    expect(events.some((e) => e.type === "server_notice" && e.text === "NO NEW ASSETS")).toBe(true);
+    sockets[0]!.push("{not json");
+    expect(s.counters.parseErrors).toBe(1);
+  });
+
+  it("after the retry budget, reports an asset unavailable once and stops re-requesting", () => {
+    const s = make({ snapshotTimeoutMs: 15_000 });
+    s.subscribe(["A"]);
+    s.start();
+    sockets[0]!.open();
+    // A live connection: PONGs keep arriving, but the server never sends a snapshot for "A".
+    for (let i = 0; i < 15; i++) {
+      vi.advanceTimersByTime(10_000);
+      sockets[0]!.push("PONG");
+    }
+    expect(sockets).toHaveLength(1); // no liveness reconnect happened
+    const resubscribes = sockets[0]!.subscribeMessages().filter((m) => m.operation === "unsubscribe");
+    expect(resubscribes).toHaveLength(3);
+    const unavailable = events.filter((e) => e.type === "snapshots_unavailable");
+    expect(unavailable).toHaveLength(1);
+    expect(s.unavailableAssets()).toEqual(["A"]);
+    // a reconnect gives the asset a fresh chance
+    sockets[0]!.drop();
+    vi.advanceTimersByTime(1_000);
+    sockets[1]!.open();
+    expect(s.unavailableAssets()).toEqual([]);
   });
 });
