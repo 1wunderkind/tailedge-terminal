@@ -31,18 +31,29 @@ No Redis, queue or extra paid service. Job coordination uses the `jobs` table (l
 which is tested in `scripts/test-db.sh`. This makes restarts and accidental double workers safe.
 
 ## Build and release
-- One multi-stage Dockerfile per app (Node 22 slim, `npm ci --omit=dev`, non-root user), written with `apps/*`.
-- **Migrations run as a release step** before the new worker starts, one transaction per file, recorded in
-  `schema_migrations`. Destructive migrations need approval.
-- Worker: graceful SIGTERM shutdown (stop claiming, finish or release leases, write a final heartbeat).
+- Dockerfiles (built and smoke-tested locally 2026-11-29, Docker 29.9):
+  - `apps/worker/Dockerfile`: Node 22 bookworm-slim, production dependencies only (21 packages), runs TypeScript via
+    Node type stripping, non-root `node` user, `HEALTHCHECK` on `/health`. Image 338 MB. `docker stop` → graceful exit 0.
+  - `apps/web/Dockerfile`: Next.js standalone output traced from the monorepo root, non-root, `HEALTHCHECK` on `/api/health`.
+    Image 421 MB (to trim). The Next standalone server ends with code 143 on SIGTERM (no graceful handler); harmless for a
+    stateless reader, noted for review.
+  - Both accept an optional BuildKit secret `extra_ca` for builds behind a TLS-intercepting proxy; Railway does not need it.
+  - Build from the repository root: `docker build -f apps/worker/Dockerfile .` and `docker build -f apps/web/Dockerfile .`.
+- **Migrations run when the worker starts** (`RUN_MIGRATIONS=true`), under an advisory lock, one transaction per file, with
+  checksums recorded in `schema_migrations` (D-S02-08). Destructive migrations need approval.
+- Worker: graceful SIGTERM shutdown (stop claiming, hand the running job back without consuming an attempt).
 - Restart policy: on-failure with backoff. A single worker replica; correctness never depends on that.
 - WebSocket ingestion: initial subscription ≤ 750 assets, the rest via dynamic subscribes, a snapshot verified per asset,
   automatic reconnect (see `docs/research/WEBSOCKET_SOAK.md`).
 
 ## Environment variables (names only; values live in Railway, never in git)
-From `.env.example`: `DATABASE_URL`, `SCANNER_MODE` (`demo` | `live`), `GAMMA_BASE_URL`, `CLOB_BASE_URL`,
-`DATA_API_BASE_URL`, `AI_ENABLED=false`. To add with the apps: `NODE_ENV`, an auth secret, an allowed-users list,
-log level and the discovery interval (default 300 s). No Polymarket credentials are required: every endpoint used is public and read-only.
+Worker (`apps/worker/src/config.ts`, validated at start; errors name fields, never values): `DATABASE_URL` (required),
+`SCANNER_MODE` (`demo` | `live`, default demo), `GAMMA_BASE_URL`, `DISCOVERY_INTERVAL_S` (300), `DISCOVERY_EXCLUDE_CATEGORIES`
+(`sports`), `DISCOVERY_MAX_PAGES`, `BOOKS_INTERVAL_S` (300), `BOOKS_MAX_CANDIDATES` (3000), `BOOKS_ARCHIVE_INTERVAL_S` (3600),
+`WORKER_ID`, `HEALTH_PORT` (8081), `JOB_LEASE_MS`, `HEARTBEAT_INTERVAL_MS`, `POLL_INTERVAL_MS`, `SHUTDOWN_GRACE_MS`, `RUN_MIGRATIONS` (true).
+Web: `DATABASE_URL`, `WEB_AUTH_USER`, `WEB_AUTH_PASSWORD_SHA256` (hex SHA-256 of the password; without both the app serves 503),
+`WEB_BOOK_MAX_AGE_S` (900), `PORT`. No Polymarket credentials are required: every endpoint used is public and read-only.
+(`CLOB_BASE_URL`, `DATA_API_BASE_URL` and `AI_ENABLED` in `.env.example` are not read yet.)
 
 ## Backups and rollback
 - Daily `pg_dump` to an object store (provider chosen after the cost check); weekly restore test into a scratch DB.
