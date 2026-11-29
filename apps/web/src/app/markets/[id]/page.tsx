@@ -2,11 +2,9 @@ import { DEFAULT_PROFILE, executionLadder, expectedReturn, simpleAnnualizedRetur
 import { notFound } from "next/navigation";
 import { getPool } from "../../../lib/db.ts";
 import { marketById } from "../../../lib/queries.ts";
-import { buildScannerRow, feeConfig, fmt, toOrderBook } from "../../../lib/scanner-core.ts";
+import { buildScannerRow, feeConfig, fmt, sensitivityGrid, toOrderBook } from "../../../lib/scanner-core.ts";
 
 const MAX_BOOK_AGE_MS = Number(process.env["WEB_BOOK_MAX_AGE_S"] ?? 900) * 1000;
-/** Hypothetical P(YES) values for the sensitivity table. These are NOT forecasts. */
-const HYPOTHETICAL_Q = [0.001, 0.005, 0.01, 0.02, 0.05, 0.1];
 
 export default async function MarketPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -53,7 +51,7 @@ export default async function MarketPage({ params }: { params: Promise<{ id: str
         <div className="border border-line bg-panel p-4">
           <h2 className="mb-2 text-sm font-semibold">No book (stored REST snapshot)</h2>
           {book && top ? (
-            <table className="grid"><tbody>
+            <table className="datatable"><tbody>
               <tr><td className="text-muted">Best bid / ask</td><td className="num">{fmt.price(top.bestBid, 3)} / {fmt.price(top.bestAsk, 3)}</td></tr>
               <tr><td className="text-muted">Spread</td><td className="num">{top.spread === null ? "—" : `${(Number(top.spread) * 100).toFixed(2)} pp`}</td></tr>
               <tr><td className="text-muted">Midpoint (display only)</td><td className="num text-muted">{fmt.price(top.midpoint, 4)}</td></tr>
@@ -67,7 +65,7 @@ export default async function MarketPage({ params }: { params: Promise<{ id: str
         <div className="border border-line bg-panel p-4">
           <h2 className="mb-2 text-sm font-semibold">Execution ladder (buy No)</h2>
           {ladder.length ? (
-            <table className="grid">
+            <table className="datatable">
               <thead><tr><th>USD</th><th className="text-right">VWAP</th><th className="text-right">All-in</th><th className="text-right">Levels</th><th>Depth</th></tr></thead>
               <tbody>{ladder.map((l) => (
                 <tr key={l.target.value}>
@@ -87,18 +85,20 @@ export default async function MarketPage({ params }: { params: Promise<{ id: str
         <h2 className="mb-1 text-sm font-semibold">Expected-return sensitivity (hypothetical probabilities)</h2>
         <p className="mb-2 text-[12px] text-muted">
           At the all-in price a = {fmt.price(row.allInNoPrice, 5)} for ${DEFAULT_PROFILE.executionNotionalUsdc}, the position breaks even at P(Yes) = {fmt.pct(row.breakEvenYes, 3)}.
-          The rows below are <b>illustrative values of P(Yes), not forecasts</b>. Simple annualisation over the days remaining is not a repeatable yield. 50/50 and fractional outcomes are not modelled here.
+          The rows below are <b>illustrative values of P(Yes), not forecasts</b>, centred on break-even so that losses are as visible as gains; if the event occurs the stake is lost (−100%). Simple annualisation over the days remaining is not a repeatable yield. 50/50 and fractional outcomes are not modelled here.
         </p>
         {a !== null && row.daysRemaining !== null && row.daysRemaining > 0 ? (
-          <table className="grid max-w-2xl">
-            <thead><tr><th>Hypothetical P(Yes)</th><th className="text-right">Expected return</th><th className="text-right">Simple annualised</th></tr></thead>
-            <tbody>{HYPOTHETICAL_Q.map((q) => {
+          <table className="datatable max-w-2xl">
+            <thead><tr><th>Hypothetical P(Yes)</th><th></th><th className="text-right">Expected return</th><th className="text-right">Simple annualised</th></tr></thead>
+            <tbody>{sensitivityGrid(a, top?.midpoint === null || top?.midpoint === undefined ? null : Number(top.midpoint)).map(({ q, label }) => {
               const er = expectedReturn(q, a);
               return (
-                <tr key={q}>
-                  <td className="num">{(q * 100).toFixed(1)}%</td>
+                <tr key={q} className={label ? "font-semibold" : ""}>
+                  <td className="num">{(q * 100).toFixed(2)}%</td>
+                  <td className="text-[11px] text-muted">{label === "market-implied" ? "market-implied (1 − No midpoint)" : label ?? ""}</td>
                   <td className={`num text-right ${er >= 0 ? "text-good" : "text-bad"}`}>{fmt.pct(er, 2)}</td>
-                  <td className="num text-right">{fmt.pct(simpleAnnualizedReturn(er, row.daysRemaining!), 1)}</td>
+                  {/* Annualising a total loss is meaningless; the stake is simply lost. */}
+                  <td className="num text-right">{label === "event occurs" ? <span className="text-muted">n/a</span> : fmt.pct(simpleAnnualizedReturn(er, row.daysRemaining!), 1)}</td>
                 </tr>
               );
             })}</tbody>
@@ -116,7 +116,7 @@ export default async function MarketPage({ params }: { params: Promise<{ id: str
 
       <section className="border border-line bg-panel p-4">
         <h2 className="mb-2 text-sm font-semibold">Indicative Gamma quotes (hourly, Yes outcome; not executable)</h2>
-        <table className="grid max-w-2xl">
+        <table className="datatable max-w-2xl">
           <thead><tr><th>Received (UTC)</th><th className="text-right">Yes bid</th><th className="text-right">Yes ask</th><th className="text-right">Volume</th></tr></thead>
           <tbody>{m.snapshots.slice(0, 24).map((s) => (
             <tr key={s.receivedAt.toISOString()}><td className="num">{s.receivedAt.toISOString().slice(0, 16)}</td><td className="num text-right">{fmt.price(s.yesBid, 3)}</td><td className="num text-right">{fmt.price(s.yesAsk, 3)}</td><td className="num text-right">{fmt.usd(s.volume === null ? null : Number(s.volume))}</td></tr>

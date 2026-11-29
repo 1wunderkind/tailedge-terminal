@@ -24,12 +24,12 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-table.grid {
+table.datatable {
   width: 100%;
   border-collapse: collapse;
   font-size: 12px;
 }
-table.grid th {
+table.datatable th {
   text-align: left;
   font-weight: 500;
   color: var(--color-muted);
@@ -40,11 +40,15 @@ table.grid th {
   top: 0;
   background: var(--color-panel);
 }
-table.grid td {
+table.datatable td {
   border-bottom: 1px solid var(--color-line);
   padding: 5px 8px;
   vertical-align: top;
 }
-table.grid tr:hover td {
+/* Numbers never wrap; only free text (titles, reasons) does. */
+table.datatable td.num {
+  white-space: nowrap;
+}
+table.datatable tr:hover td {
   background: #15202b;
 }

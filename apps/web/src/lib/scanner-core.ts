@@ -136,6 +136,33 @@ export function buildScannerRow(m: StoredMarketRow, o: ScannerOptions): ScannerR
   };
 }
 
+export interface SensitivityPoint {
+  readonly q: number;
+  readonly label: "break-even" | "market-implied" | "event occurs" | null;
+}
+
+/**
+ * Hypothetical P(YES) grid centred on the break-even probability, so losses are shown as prominently as
+ * gains (a grid of only small probabilities makes every No contract look attractive). Includes the
+ * market-implied probability (1 - No midpoint, display only) and the certain-loss case.
+ */
+export function sensitivityGrid(allInNoPrice: number, noMidpoint: number | null): SensitivityPoint[] {
+  const be = 1 - allInNoPrice;
+  const pts = new Map<string, SensitivityPoint>();
+  const add = (q: number, label: SensitivityPoint["label"]) => {
+    const c = Math.min(1, Math.max(0, q));
+    const k = c.toFixed(6);
+    const prev = pts.get(k);
+    if (!prev || (prev.label === null && label !== null)) pts.set(k, { q: c, label });
+  };
+  for (const f of [0.25, 0.5, 0.75]) add(be * f, null);
+  add(be, "break-even");
+  for (const f of [1.25, 1.5, 2]) add(be * f, null);
+  if (noMidpoint !== null) add(1 - noMidpoint, "market-implied");
+  add(1, "event occurs");
+  return [...pts.values()].sort((x, y) => x.q - y.q);
+}
+
 /** Format helpers that never turn a missing value into a number. */
 export const fmt = {
   price: (s: string | null, dp = 4) => (s === null ? "—" : new Decimal(s).toFixed(dp)),

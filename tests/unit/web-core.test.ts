@@ -73,3 +73,19 @@ describe("basic auth (fails closed)", () => {
     expect(checkBasicAuth(hdr("marc", "correct horse:with colon"), { ...cfg, passwordSha256: createHash("sha256").update("correct horse:with colon").digest("hex") })).toBe("allow");
   });
 });
+
+import { sensitivityGrid } from "../../apps/web/src/lib/scanner-core.ts";
+import { expectedReturn } from "@tailedge/core";
+describe("sensitivity grid", () => {
+  it("is centred on break-even, includes the market-implied point and the certain loss, and shows losses", () => {
+    const g = sensitivityGrid(0.75, 0.745);
+    const qs = g.map((p) => Number(p.q.toFixed(4)));
+    expect(qs).toEqual([0.0625, 0.125, 0.1875, 0.25, 0.255, 0.3125, 0.375, 0.5, 1]);
+    expect(g.find((p) => p.label === "break-even")?.q).toBeCloseTo(0.25, 12);
+    expect(g.find((p) => p.label === "market-implied")?.q).toBeCloseTo(0.255, 12);
+    expect(g.at(-1)).toEqual({ q: 1, label: "event occurs" });
+    const ers = g.map((p) => expectedReturn(p.q, 0.75));
+    expect(ers.filter((x) => x < 0).length).toBeGreaterThanOrEqual(4); // losses are visible
+    expect(ers.at(-1)).toBe(-1);
+  });
+});

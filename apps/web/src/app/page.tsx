@@ -46,7 +46,7 @@ export default async function CommandCenterPage() {
         <h2 className="mb-2 text-sm font-semibold">Last discovery run</h2>
         {run ? (
           <div className="grid gap-4 md:grid-cols-2">
-            <table className="grid">
+            <table className="datatable">
               <tbody>
                 <tr><td className="text-muted">Window</td><td className="num">{run.startedAt.toISOString().slice(11, 19)} → {run.finishedAt?.toISOString().slice(11, 19) ?? "—"} UTC</td></tr>
                 <tr><td className="text-muted">Complete pagination</td><td className={run.complete ? "text-good" : "text-bad"}>{String(run.complete)}</td></tr>
@@ -54,7 +54,7 @@ export default async function CommandCenterPage() {
                 <tr><td className="text-muted">Rejected / out of scope</td><td className="num">{run.rejected} / {run.outOfScope}</td></tr>
               </tbody>
             </table>
-            <table className="grid">
+            <table className="datatable">
               <thead><tr><th>Category (seen)</th><th className="text-right">Markets</th></tr></thead>
               <tbody>
                 {Object.entries(run.byCategory).sort((a, b) => b[1] - a[1]).map(([k, v]) => (
@@ -69,7 +69,7 @@ export default async function CommandCenterPage() {
       {c.recentFailures.length ? (
         <section className="border border-bad/40 bg-panel p-4">
           <h2 className="mb-2 text-sm font-semibold text-bad">Recent job failures</h2>
-          <table className="grid"><tbody>
+          <table className="datatable"><tbody>
             {c.recentFailures.map((f, i) => (
               <tr key={i}><td className="num">{f.observedAt.toISOString().slice(0, 19)}</td><td>{f.component}</td><td>{f.status}</td><td className="text-muted">{String(f.detail["error"] ?? "")}</td></tr>
             ))}

@@ -51,7 +51,7 @@ export default async function ScannerPage({ searchParams }: { searchParams: Prom
       </nav>
 
       <div className="max-h-[75vh] overflow-auto border border-line">
-        <table className="grid">
+        <table className="datatable">
           <thead>
             <tr>
               <th>Market</th><th>Category</th><th className="text-right">Days</th><th className="text-right">No bid</th><th className="text-right">No ask</th>
@@ -72,7 +72,7 @@ export default async function ScannerPage({ searchParams }: { searchParams: Prom
                 <td className="num text-right">{fmt.pct(r.breakEvenYes)}</td>
                 <td className="num text-right text-muted" title="No independent forecast exists (Phase 3)">—</td>
                 <td className="num text-right">{fmt.usd(r.volumeUsdc)}</td>
-                <td className={r.freshness === null ? "text-muted" : r.freshness.status === "CONFIRMED" ? "text-good" : "text-bad"}>
+                <td className={`whitespace-nowrap ${r.freshness === null ? "text-muted" : r.freshness.status === "CONFIRMED" ? "text-good" : "text-bad"}`}>
                   {r.freshness === null ? "none" : `${r.freshness.status.toLowerCase()} ${fmt.ago(r.freshness.sinceConfirmedMs)}`}
                 </td>
                 <td>
