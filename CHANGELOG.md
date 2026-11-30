@@ -1,4 +1,9 @@
 # Changelog
+## 2026-11-30 — Production (Railway project `tailedge`)
+- Deployed worker, web and PostgreSQL 18 on Railway (europe-west4); first live cycle stored 24,454 markets.
+- Added `ops/backup`: daily `pg_dump` to a Railway bucket with 14-day retention and an automated restore check (first run passed).
+- Fixed Dockerfiles for Railway's builder (optional CA build arg instead of a BuildKit secret mount).
+
 ## 2026-11-28
 Phase 0 repository and documentation initialization; no runtime release.
 

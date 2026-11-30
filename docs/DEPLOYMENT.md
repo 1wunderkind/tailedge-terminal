@@ -25,7 +25,12 @@ environment `production`, region **europe-west4**. PR deploys off.
 - **First-hour usage (first ~10 min of load, not representative):** worker 0.12 GB RAM max, CPU avg 0.03 (max 0.39) vCPU;
   web 0.08 GB max; Postgres 0.78 GB RAM, 1.41 GB disk, CPU avg 0.01. Sustained at these levels: RAM 0.98 GB ≈ USD 9.8,
   CPU ≈ 0.05 vCPU ≈ USD 1, disk ≈ USD 0.2 → **≈ USD 11/month**, below the 19–29 projection. Re-measure after a week.
-- Still to do: database backups and a restore test (§ Backups), Railway usage alerts below USD 35, measured cost after a week.
+- Backups: daily logical dump with automated restore check (§ Backups and rollback).
+- **Usage alert (owner action):** Railway usage limits are **workspace-wide** (they cover WeatherEdge and the other projects), and
+  the project has no observability dashboard to attach a monitor to, so the agent set none. Set a *custom email alert* (soft
+  limit, no shutdown) on the workspace usage page at your usual monthly spend + USD 35. Do **not** set a hard limit for TailEdge's
+  sake: it would take every project in the workspace offline.
+- Cost re-measurement over 7 days is scheduled for 2026-12-07.
 
 ## Status (2026-11-28)
 - **No TailEdge Railway resources exist.** `list-projects` shows 11 projects in workspace "1wunderkind's Projects"; none is named `tailedge`.
@@ -77,7 +82,25 @@ Web: `DATABASE_URL`, `WEB_AUTH_USER`, `WEB_AUTH_PASSWORD_SHA256` (hex SHA-256 of
 (`CLOB_BASE_URL`, `DATA_API_BASE_URL` and `AI_ENABLED` in `.env.example` are not read yet.)
 
 ## Backups and rollback
-- Daily `pg_dump` to an object store (provider chosen after the cost check); weekly restore test into a scratch DB.
+**In place since 2026-11-30 (D-S02-18).**
+- **Logical backup:** Railway cron service `backup` (`3c2585fa-5432-4e8c-912b-c3ebbb6969cb`, `ops/backup/`), daily at
+  **03:17 UTC**, restart policy never, watch `ops/backup/**`. It runs `pg_dump` (custom format), uploads the dump plus a
+  `.sha256` sidecar to the Railway bucket **`backups`** (`249a80b9-31ce-4150-8b9d-80fea2e59b7d`, region ams) under
+  `tailedge/daily/`, and keeps **14 days** (pruned by the job; Railway buckets have no lifecycle rules).
+- **Restore check on every run:** the job downloads the object back from the bucket, verifies the checksum, restores it into
+  the scratch database `tailedge_restore_check` on the same server, compares `schema_migrations` and per-table row counts
+  (restored ≥ 98% of the live count taken after the dump), and drops the scratch database. Any failure makes the run fail.
+- **First production run (2026-11-30 13:59 UTC):** dump 31.6 MB in 4 s, upload 2 s, restore check passed in 11 s
+  (22 tables, 369,938 rows, schema `0005_current_books`).
+- Variables are Railway references only (`${{Postgres.DATABASE_URL}}`, `${{backups.BUCKET}}`, `ENDPOINT`, `ACCESS_KEY_ID`,
+  `SECRET_ACCESS_KEY`, `REGION`); no value was read or written by the agent.
+- **Manual restore:** download a dump from the bucket (Railway dashboard → `backups` → Files), then
+  `pg_restore --no-owner --no-privileges --dbname=<target> tailedge-<stamp>.dump`. Restore into a new database first;
+  replacing production needs the owner's approval.
+- **Optional (owner, dashboard only):** Railway native volume backups (Postgres → Backups → Daily, kept 6 days) as a second,
+  block-level copy. Not configurable through the tools available to the agent.
+- **Cost:** bucket $0.015/GB-month (14 × ~32 MB ≈ 0.45 GB ≈ USD 0.01); upload egress ≈ 1 GB/month ≈ USD 0.05; the job runs
+  about 30 s per day.
 - Rollback = redeploy the previous image; migrations are additive, so the previous code stays compatible.
 
 ## Cost
