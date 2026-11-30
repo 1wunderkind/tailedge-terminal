@@ -1,6 +1,6 @@
 # Project status
 
-**Updated:** 2026-11-29 · **Phase:** 1 complete; Phase 2 (scanner terminal) first version working on live data; nothing deployed.
+**Updated:** 2026-11-30 · **Phase:** 1 complete; Phase 2 (scanner terminal) first version **deployed on Railway** (web fails closed until the owner sets the password hash).
 **Branches:** `claude/sprint-01-foundation`: PR [1wunderkind/tailedge-terminal#1](https://github.com/1wunderkind/tailedge-terminal/pull/1), CI green.
 `claude/sprint-02-ingestion`: Phase 1 completion + Phase 2 start, CI green on PostgreSQL 16 and 18.
 
@@ -39,8 +39,10 @@ category classification from event tags, versioned filter profiles in `settings`
   unsubscribe + subscribe; see `docs/research/WEBSOCKET_SOAK.md` §6.
 
 ## Infrastructure
-No TailEdge Railway resources. Spend: USD 0. Railway reachable via MCP; WeatherEdge inspected read-only. Railway prices verified;
-TailEdge projected at ≈ USD 19–29/month (estimate, `docs/DEPLOYMENT.md`); measured storage so far supports the estimate.
+Railway project `tailedge` (europe-west4), provisioned 2026-11-30 with owner approval (D-O-03): Postgres 18, `worker`, `web`
+(`web-production-22170ac0.up.railway.app`), following branch `claude/sprint-02-ingestion` until PRs #1/#2 merge.
+First production cycle succeeded (24,454 markets, 2,203 candidate books). First-hour usage suggests ≈ USD 14–16/month
+(re-measure after a week). Details: `docs/DEPLOYMENT.md`. Open: backups + restore test, usage alerts.
 
 ## Blockers and open questions
 1. WeatherEdge / CryptoEdge repos not readable by the session (code reuse audit pending).
