@@ -3,6 +3,8 @@
 
 2026-11-30, owner: the repository stays public. The infrastructure ceiling of $35 per month is the approved maximum. Paid AI and premium data remain a separate approval. No Railway resources were created with this decision.
 
+2026-11-30: created empty Railway project `tailedge-grok` (`df27a4d8-640b-4c27-865f-8b891f426af9`) for the Grok implementation. Claude's project `tailedge` was left as deployed. No services were added, and no workspace-wide usage limit was set.
+
 2026-11-30 observations from Sprint 01:
 - Data API v1 is retired. New wallet and history calls should use Data API v2.
 - A missing source timestamp is a hard rejection. WeatherEdge's CLOB adapter still falls back to `Date.now()`; TailEdge does not copy that behavior.

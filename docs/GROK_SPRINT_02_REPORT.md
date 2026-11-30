@@ -89,7 +89,7 @@ Price history for the sampled 2020–2023 markets came back as empty arrays with
 
 ## Blockers
 
-- No Railway project. Hosting still waits for a selected implementation and a Railway login. The cap is $35 per month.
+- Railway project `tailedge-grok` (`df27a4d8-640b-4c27-865f-8b891f426af9`) was created empty on 2026-11-30. Claude's project `tailedge` was not changed. No services were added. The workspace estimate for the current billing period is about $52, above the $35 TailEdge cap, so a second web, worker, and database were not started.
 - No long-running worker is connected to a hosted database. `discover` is implemented and unrun against production.
 - Fee units remain unresolved for markets that publish both a Gamma rate and CLOB `base_fee` 1000.
 - The socket repair is tested with fixtures. A live drop-and-reconnect was not repeated.

@@ -1,6 +1,8 @@
 # Railway architecture (prepared, not provisioned)
 
-Status: the owner approved a maximum of USD 35 per month on 2026-11-30. No Railway CLI, token, or project access was available, so nothing was created.
+Status: signed in to Railway as the workspace owner on 2026-11-30. The Grok project is `tailedge-grok` (`df27a4d8-640b-4c27-865f-8b891f426af9`), dashboard https://railway.com/project/df27a4d8-640b-4c27-865f-8b891f426af9. It has a production environment and no services, volumes, or buckets. Claude Code's project `tailedge` (`d0ed2249-55c0-41bf-827c-29dabe22c684`) and WeatherEdge (`30a80e2d-e8e9-42bf-a587-078af7d22749`) were not modified.
+
+The workspace bill for 2026-11-23 through 2026-12-23 was about $20.25 used and about $52.35 estimated, mostly from other projects. No workspace usage limit was set, because that limit would also stop WeatherEdge and Claude's project. Services for `tailedge-grok` are not created yet, so this project is not adding spend.
 
 The provisional split is web USD 10, worker USD 15, and PostgreSQL USD 10. Those are planning figures, not measured Railway prices. Actual spend has to stay inside the USD 35 maximum.
 
