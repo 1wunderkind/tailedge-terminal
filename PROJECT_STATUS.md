@@ -1,8 +1,7 @@
 # Project status
 
 **Updated:** 2026-11-30 · **Phase:** 1 complete; Phase 2 (scanner terminal) first version **deployed on Railway** (web fails closed until the owner sets the password hash).
-**Branches:** `claude/sprint-01-foundation`: PR [1wunderkind/tailedge-terminal#1](https://github.com/1wunderkind/tailedge-terminal/pull/1), CI green.
-`claude/sprint-02-ingestion`: Phase 1 completion + Phase 2 start, CI green on PostgreSQL 16 and 18.
+**Branches:** Sprint 01 and Sprint 02 merged into `main` on 2026-11-30 ([1wunderkind/tailedge-terminal#1](https://github.com/1wunderkind/tailedge-terminal/pull/1), [1wunderkind/tailedge-terminal#2](https://github.com/1wunderkind/tailedge-terminal/pull/2)); Railway deploys from `main`.
 
 ## Implemented and tested
 - **Packages:** `shared` (reason codes, strict timestamps), `core` (binary No maths incl. 50/50, Kelly, fees, book quality,
@@ -40,7 +39,7 @@ category classification from event tags, versioned filter profiles in `settings`
 
 ## Infrastructure
 Railway project `tailedge` (europe-west4), provisioned 2026-11-30 with owner approval (D-O-03): Postgres 18, `worker`, `web`
-(`web-production-22170ac0.up.railway.app`), following branch `claude/sprint-02-ingestion` until PRs #1/#2 merge.
+(`web-production-22170ac0.up.railway.app`), deploying from `main`, plus a daily `backup` cron service and bucket.
 First production cycle succeeded (24,454 markets, 2,203 candidate books). First-hour usage suggests ≈ USD 11/month
 (re-measure after a week). Details: `docs/DEPLOYMENT.md`. Daily backups with an automated restore check run since 2026-11-30 (first run passed). Open: workspace usage alert (owner), cost re-measurement 2026-12-07.
 

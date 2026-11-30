@@ -1,5 +1,5 @@
 # Deployment plan
-Private repo 1wunderkind/tailedge-terminal, main. Proposed Railway project tailedge, isolated web/worker/Postgres, European region if available. Docker builds, CI tests, health endpoints, secrets via environment, migration lock, backups and rollback. No paid resources authorized yet. Verify current pricing and obtain separate provisioning approval. Never touch WeatherEdge.
+Repo 1wunderkind/tailedge-terminal, branch main. Proposed Railway project tailedge, isolated web/worker/Postgres, European region if available. Docker builds, CI tests, health endpoints, secrets via environment, migration lock, backups and rollback. No paid resources authorized yet. Verify current pricing and obtain separate provisioning approval. Never touch WeatherEdge.
 
 > **Repository visibility:** public since 2026-11-30 (owner decision D-O-01). The original plan above said private.
 
@@ -12,12 +12,13 @@ environment `production`, region **europe-west4**. PR deploys off.
 | Service | Source | Config | Status |
 |---|---|---|---|
 | `Postgres` | template `postgres` (`ghcr.io/railwayapp-templates/postgres-ssl:18`), Railway-generated password | volume `postgres-volume` (50 GB cap; billed on used storage only) | deployed |
-| `worker` | GitHub `1wunderkind/tailedge-terminal`, branch `claude/sprint-02-ingestion`, `apps/worker/Dockerfile` | `SCANNER_MODE=live`, `DATABASE_URL=${{Postgres.DATABASE_URL}}`, health `/health` on 8081, restart on failure (10), limits 1 vCPU / 1 GB, draining 30 s, watch: `apps/worker/**`, `packages/**`, `db/migrations/**`, lockfile | deployed; migrations 0001–0005 applied on first start |
+| `worker` | GitHub `1wunderkind/tailedge-terminal`, branch `main`, `apps/worker/Dockerfile` | `SCANNER_MODE=live`, `DATABASE_URL=${{Postgres.DATABASE_URL}}`, health `/health` on 8081, restart on failure (10), limits 1 vCPU / 1 GB, draining 30 s, watch: `apps/worker/**`, `packages/**`, `db/migrations/**`, lockfile | deployed; migrations 0001–0005 applied on first start |
 | `web` | same repo/branch, `apps/web/Dockerfile` | `DATABASE_URL` reference, `WEB_AUTH_USER=owner`, **no password hash** (owner sets it), health `/api/health`, limits 1 vCPU / 1 GB, watch: `apps/web/**`, `packages/**`, lockfile; public domain `web-production-22170ac0.up.railway.app` | deployed; serves 503 (fail closed) until the hash is set |
 
 - **Owner action:** set `WEB_AUTH_PASSWORD_SHA256` on the `web` service (Railway dashboard → web → Variables) to the hex SHA-256
   of a password of your choice, e.g. `printf %s 'your password' | sha256sum`. No password was chosen or seen by the agent.
-- **Branch:** services follow `claude/sprint-02-ingestion` until PRs #1 and #2 are merged; then switch the source branch to `main`.
+- **Branch:** since 2026-11-30 15:05 UTC all services (`worker`, `web`, `backup`) deploy from **`main`** (after PRs #1 and #2 were
+  merged). The switch caused no restart: `main` was identical to the deployed branch, so watch patterns skipped the rebuilds.
 - **First deploy failed** because Railway's builder rejects BuildKit secret mounts (fixed in `f9907aa`, build arg instead).
 - **First production cycle (2026-11-30 12:37–12:41 UTC):** migrations 0001–0005 applied; discovery complete in 3 min 44 s
   (1,238 pages, 123,740 markets seen, 24,454 stored, 4,002 rejected, 95,284 sports out of scope); book refresh 2,203 candidate
