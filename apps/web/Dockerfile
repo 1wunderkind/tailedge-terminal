@@ -7,9 +7,10 @@ COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages ./packages
 COPY apps/web ./apps/web
 COPY apps/worker/package.json apps/worker/
-# Optional build secret "extra_ca": see apps/worker/Dockerfile.
-RUN --mount=type=secret,id=extra_ca,required=false \
-    if [ -f /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
+# Optional build arg EXTRA_CA_PEM_B64: a base64-encoded CA bundle (a public certificate, not a secret) for builds
+# behind a TLS-intercepting proxy. Empty by default; not needed on Railway (its builder does not support secret mounts).
+ARG EXTRA_CA_PEM_B64=""
+RUN if [ -n "$EXTRA_CA_PEM_B64" ]; then echo "$EXTRA_CA_PEM_B64" | base64 -d > /tmp/extra-ca.pem && export NODE_EXTRA_CA_CERTS=/tmp/extra-ca.pem; fi; \
     npm ci --workspace @tailedge/web --include-workspace-root --no-audit --no-fund
 RUN npm run build -w @tailedge/web
 

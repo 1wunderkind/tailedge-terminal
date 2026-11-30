@@ -35,7 +35,8 @@ which is tested in `scripts/test-db.sh`. This makes restarts and accidental doub
   - `apps/web/Dockerfile`: Next.js standalone output traced from the monorepo root, non-root, `HEALTHCHECK` on `/api/health`.
     Image 421 MB (to trim). The Next standalone server ends with code 143 on SIGTERM (no graceful handler); harmless for a
     stateless reader, noted for review.
-  - Both accept an optional BuildKit secret `extra_ca` for builds behind a TLS-intercepting proxy; Railway does not need it.
+  - Both accept an optional build arg `EXTRA_CA_PEM_B64` (base64 CA bundle, a public certificate) for builds behind a
+    TLS-intercepting proxy. Empty by default. (A BuildKit secret mount was tried first; Railway's builder rejects secret mounts.)
   - Build from the repository root: `docker build -f apps/worker/Dockerfile .` and `docker build -f apps/web/Dockerfile .`.
 - **Migrations run when the worker starts** (`RUN_MIGRATIONS=true`), under an advisory lock, one transaction per file, with
   checksums recorded in `schema_migrations` (D-S02-08). Destructive migrations need approval.

@@ -10,9 +10,10 @@ COPY packages/database/package.json packages/database/
 COPY apps/worker/package.json apps/worker/
 COPY apps/web/package.json apps/web/
 # Production dependencies of the worker and the workspace packages it uses; no dev tools.
-# Optional build secret "extra_ca": an extra CA bundle for builds behind a TLS-intercepting proxy (unused on Railway).
-RUN --mount=type=secret,id=extra_ca,required=false \
-    if [ -f /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
+# Optional build arg EXTRA_CA_PEM_B64: a base64-encoded CA bundle (a public certificate, not a secret) for builds
+# behind a TLS-intercepting proxy. Empty by default; not needed on Railway (its builder does not support secret mounts).
+ARG EXTRA_CA_PEM_B64=""
+RUN if [ -n "$EXTRA_CA_PEM_B64" ]; then echo "$EXTRA_CA_PEM_B64" | base64 -d > /tmp/extra-ca.pem && export NODE_EXTRA_CA_CERTS=/tmp/extra-ca.pem; fi; \
     npm ci --omit=dev --workspace @tailedge/worker --no-audit --no-fund
 
 FROM node:22-bookworm-slim
