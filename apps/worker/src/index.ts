@@ -1,3 +1,4 @@
+import { runBookIngestion } from "./books.js";
 import { discoverFromEnv } from "./discover.js";
 import { startHealthServer } from "./health.js";
 
@@ -19,6 +20,12 @@ if (command === "discover") {
   server.on("listening", () => {
     console.log(JSON.stringify({ service: "tailedge-worker", port, mode: "research-only" }));
   });
+  if (process.env.DATABASE_URL && process.env.BOOKS_ENABLED !== "false") {
+    void runBookIngestion().catch((error: unknown) => {
+      const message = error instanceof Error ? error.message : "books_failed";
+      console.error(JSON.stringify({ ok: false, command: "books", error: message }));
+    });
+  }
 } else {
   console.error(JSON.stringify({ ok: false, reason: "unknown_command", command }));
   process.exit(1);

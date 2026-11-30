@@ -10,6 +10,8 @@ interface ScannerRow {
   volume: string | null;
   feeStatus: string;
   noTokenIndex: number | null;
+  executableNoAsk: string | null;
+  bookSource: string | null;
 }
 
 interface ScannerData {
@@ -25,6 +27,7 @@ export default async function ScannerPage() {
       <p className="muted">TailEdge Terminal · Scanner</p>
       <h1>Market scanner</h1>
       <p>None of these rows is a verified opportunity. No independent forecast is attached.</p>
+      <p>The executable No price is the best ask on the latest stored book. A missing book stays unavailable.</p>
       {data.state === "unavailable" ? <p>Stored markets are unavailable.</p> : null}
       {data.state === "empty" ? <p>No stored markets are loaded for this screen.</p> : null}
       {data.state === "rows" ? (
@@ -38,7 +41,8 @@ export default async function ScannerPage() {
                 <th>Deadline</th>
                 <th>Volume</th>
                 <th>Fee</th>
-                <th>No token index</th>
+                <th>No ask</th>
+                <th>Book time</th>
               </tr>
             </thead>
             <tbody>
@@ -49,7 +53,8 @@ export default async function ScannerPage() {
                   <td>{row.deadline ?? "unavailable"}</td>
                   <td>{row.volume ?? "unavailable"}</td>
                   <td>{row.feeStatus}</td>
-                  <td>{row.noTokenIndex === null ? "unavailable" : row.noTokenIndex}</td>
+                  <td>{row.executableNoAsk ?? "unavailable"}</td>
+                  <td>{row.bookSource ?? "unavailable"}</td>
                 </tr>
               ))}
             </tbody>
@@ -80,11 +85,25 @@ async function loadScanner(): Promise<ScannerData> {
       volume: string | null;
       fee_rate_status: string;
       source_index: number | null;
+      best_ask: string | null;
+      book_source: Date | string | null;
     }>(
       `select m.external_id, m.title, m.category, m.deadline_source, m.volume::text as volume,
-              m.fee_rate_status, t.source_index
+              m.fee_rate_status, t.source_index, ask.best_ask, book.source_timestamp as book_source
        from markets m
        left join outcome_tokens t on t.market_id = m.id and t.label_normalized = 'no'
+       left join lateral (
+         select bs.id, bs.source_timestamp
+         from book_snapshots bs
+         where bs.token_id = t.token_id and bs.quality = 'ok'
+         order by bs.source_timestamp desc
+         limit 1
+       ) book on true
+       left join lateral (
+         select min(price)::text as best_ask
+         from book_levels
+         where snapshot_id = book.id and side = 'ask'
+       ) ask on true
        order by m.volume desc nulls last, m.external_id
        limit 40`,
     );
@@ -100,6 +119,8 @@ async function loadScanner(): Promise<ScannerData> {
         volume: row.volume,
         feeStatus: row.fee_rate_status,
         noTokenIndex: row.source_index,
+        executableNoAsk: row.best_ask,
+        bookSource: formatDeadline(row.book_source),
       })),
     };
   } catch {

@@ -5,6 +5,8 @@ export { ClobClient, normalizeClobBook } from "./clob.js";
 export type { ClobClientOptions } from "./clob.js";
 export { marketSubscription, resubscribe, parseMarketFrame } from "./ws.js";
 export { subscriptionFrame, heartbeatFrame, reconnectFrame, onMarketFrame } from "./session.js";
+export { attachMarketSocket } from "./book-socket.js";
+export type { MarketSocket, BookSocketOptions } from "./book-socket.js";
 export type { FrameResult } from "./session.js";
 export type { MarketSocketEvent } from "./ws.js";
 export { DataApiClient, parseUserStats, parsePositionSummaries } from "./data-api.js";
