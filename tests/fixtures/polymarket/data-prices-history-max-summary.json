@@ -1,0 +1,32 @@
+{
+  "name": "data-prices-history-max-summary",
+  "url": "https://data-api.polymarket.com/v2/prices-history?token_id=32338220190071351435772801779725302244575775216413325951443816017994629993401&interval=max",
+  "observedAt": "2026-11-30T12:41:28.588724Z",
+  "status": 200,
+  "note": "Live response truncated to first two and last two points. count is the real row count. Points are verbatim.",
+  "count": 952,
+  "first": [
+    {
+      "timestamp": 1751587200,
+      "price": 0.165,
+      "resolution_seconds": 43200
+    },
+    {
+      "timestamp": 1751630400,
+      "price": 0.215,
+      "resolution_seconds": 43200
+    }
+  ],
+  "last": [
+    {
+      "timestamp": 1795910400,
+      "price": 0.0185,
+      "resolution_seconds": 43200
+    },
+    {
+      "timestamp": 1796042274,
+      "price": 0.016,
+      "resolution_seconds": 0
+    }
+  ]
+}

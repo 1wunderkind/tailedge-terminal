@@ -1,0 +1,58 @@
+{
+  "name": "gamma-search-momom-profiles",
+  "url": "https://gamma-api.polymarket.com/public-search?q=momom&search_profiles=true&limit_per_type=10",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:36:27.655Z",
+  "status": 200,
+  "note": "Events array omitted for fixture size. profiles is the verbatim profiles array from the live response.",
+  "body": {
+    "profiles": [
+      {
+        "name": "momom",
+        "pseudonym": "Massive-Phase",
+        "displayUsernamePublic": true,
+        "proxyWallet": "0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a"
+      },
+      {
+        "name": "Momomo",
+        "pseudonym": "Extra-Small-Stud",
+        "displayUsernamePublic": true,
+        "proxyWallet": "0x62c0032ddc9146b4170367e5034e39c394711f4d"
+      },
+      {
+        "name": "Momom-486",
+        "pseudonym": "Orderly-Petition",
+        "displayUsernamePublic": true,
+        "proxyWallet": "0xb77f5c9df7f43d9d26b86b33cb3b10e35aebd2e4"
+      },
+      {
+        "name": "momoml",
+        "pseudonym": "Simplistic-Deposition",
+        "displayUsernamePublic": true,
+        "proxyWallet": "0xdf3e423bf4e6c45bb05021383a928f845f55ebd3"
+      },
+      {
+        "name": "momomku",
+        "pseudonym": "Clear-Cut-Titanium",
+        "displayUsernamePublic": true,
+        "proxyWallet": "0x695c06f25f34f3000d68c0b340025c9ba828342d"
+      },
+      {
+        "name": "MoMoMo-976",
+        "pseudonym": "Idolized-Drawing",
+        "displayUsernamePublic": true,
+        "proxyWallet": "0x2a4e558ae77cc07cae869b91b464d5ca4483cc03"
+      },
+      {
+        "name": "momomo-426",
+        "pseudonym": "Slippery-Sunglasses",
+        "displayUsernamePublic": true,
+        "proxyWallet": "0x84c523907190f58cf483fb88f567b8d626f7b105"
+      }
+    ],
+    "pagination": {
+      "hasMore": true,
+      "totalResults": 43
+    }
+  }
+}

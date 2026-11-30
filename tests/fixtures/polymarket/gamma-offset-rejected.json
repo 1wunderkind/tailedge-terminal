@@ -1,0 +1,11 @@
+{
+  "name": "gamma-offset-rejected",
+  "url": "https://gamma-api.polymarket.com/markets/keyset?closed=false&limit=1&offset=1",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:36:27.655Z",
+  "status": 422,
+  "body": {
+    "type": "validation error",
+    "error": "offset is not allowed on keyset endpoints"
+  }
+}

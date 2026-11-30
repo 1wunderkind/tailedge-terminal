@@ -1,0 +1,14 @@
+{
+  "name": "geoblock",
+  "url": "https://polymarket.com/api/geoblock",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:36:27.655Z",
+  "status": 200,
+  "body": {
+    "blocked": true,
+    "ip": "[redacted]",
+    "country": "US",
+    "region": "OR"
+  },
+  "sanitization": "Egress IP removed. blocked, country, and region are unchanged from the live response."
+}

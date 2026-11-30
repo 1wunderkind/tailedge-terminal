@@ -1,0 +1,10 @@
+{
+  "name": "clob-book-missing",
+  "url": "https://clob.polymarket.com/book?token_id=not-a-token",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:36:27.655Z",
+  "status": 404,
+  "body": {
+    "error": "No orderbook exists for the requested token id"
+  }
+}

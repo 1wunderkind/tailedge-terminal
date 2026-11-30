@@ -1,0 +1,45 @@
+{
+  "name": "data-user-stats-momom.json",
+  "url": "https://data-api.polymarket.com/v2/user-stats?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:41:28.202667Z",
+  "status": 200,
+  "body": {
+    "data": {
+      "proxy_wallet": "0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a",
+      "trades": 50,
+      "biggest_win": 31710.844786,
+      "views": 12907,
+      "join_date": 1719639211,
+      "all_time_pnl": {
+        "timestamp": 1796039910,
+        "source_block": 98222952,
+        "realized_market_pnl": 98997.909904,
+        "realized_lp_pnl": 0.0,
+        "realized_combo_pnl": 0.0,
+        "unrealized_pnl": 63531.295276,
+        "fees_refunded": 0.0,
+        "maker_rebate": 0.0,
+        "taker_rebate": 0.0,
+        "reward_income": 230.1286,
+        "yield_income": 6597.793,
+        "referral_income": 0.0,
+        "deposits": null,
+        "withdrawals": null,
+        "realized_pnl": 98997.909904,
+        "wallet_income": 6827.9216,
+        "position_pnl": 162529.20518,
+        "settled_pnl": 105825.831504,
+        "economic_pnl": 169357.12678,
+        "trade_pnl": 162663.82365,
+        "sponsored_income": 6827.9216,
+        "fees": -134.61847,
+        "fees_paid": -134.61847,
+        "cashflow_net": null,
+        "volume": 2349234.187438,
+        "volume_usdc": 2122545.742062,
+        "trade_count": 2385
+      }
+    }
+  }
+}
