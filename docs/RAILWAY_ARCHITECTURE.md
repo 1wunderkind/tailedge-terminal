@@ -1,8 +1,8 @@
 # Railway architecture (prepared, not provisioned)
 
-Status: no Railway CLI, token, or project access was available in the Sprint 01 execution environment. Nothing was created in Railway. This document is the deployment design for a later approval. It does not authorize spend.
+Status: the owner approved a maximum of USD 35 per month on 2026-11-30. No Railway CLI, token, or project access was available, so nothing was created.
 
-The infrastructure ceiling remains USD 35 per month. The provisional split is web USD 10, worker USD 15, and PostgreSQL USD 10. Those are planning figures, not Railway prices and not a billing cap.
+The provisional split is web USD 10, worker USD 15, and PostgreSQL USD 10. Those are planning figures, not measured Railway prices. Actual spend has to stay inside the USD 35 maximum.
 
 ## Services
 

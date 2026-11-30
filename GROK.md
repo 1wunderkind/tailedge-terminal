@@ -9,7 +9,8 @@ Research, analytics, and paper trading only.
 - Do not submit real orders or call authenticated trading endpoints.
 - Do not sign wallets, store private keys, or add execution credentials.
 - Do not enable paid AI, paid market data, or X APIs without a separate approval.
-- Do not provision Railway or any other paid infrastructure. The ceiling is USD 35 per month and it has not been authorized for spending.
+- The GitHub repository stays public unless the owner changes it.
+- Infrastructure spend is authorized up to USD 35 per month. Stop at that cap. Paid AI, paid market data, and X APIs still need a separate approval.
 - Do not bypass geographic restrictions or platform rules.
 - Do not commit secrets. `.env` stays untracked. `.env.example` contains names only.
 

@@ -244,8 +244,8 @@ Changes proposed, with the evidence above:
 
 ## Remaining blockers
 
-- Repository visibility is public in the GitHub API and private in the decision log.
-- No Railway credentials and no approval to provision.
+- Repository visibility was an open conflict at sprint close. The owner later confirmed that the repository stays public. See the decision section below.
+- Railway credentials were absent at sprint close. The owner later approved USD 35 per month as the maximum. No project has been created. See the decision section below.
 - PostgreSQL was not installed here, so the migration is unapplied.
 - Gamma versus CLOB fee units disagree on the sampled market.
 - Many sampled markets have no tags, so category filters do not yet see a real category.
@@ -268,6 +268,15 @@ Ordered backlog. Each item is done only when its acceptance check passes in this
 5. Finish the momom activity walk and separate yield, rewards, and trades. Acceptance: the report states whether 6,557 can be reproduced from activity rows, and it leaves the number unverified if the rows do not sum to it.
 6. Measure price-history coverage by year on a sample of closed markets. Acceptance: empty histories stay empty in the table, with the token id and the endpoint status.
 7. Phase 2 shell: scanner fed only by stored rows, with an explicit empty state. Acceptance: the page shows no numeric example data, and a market without a forecast is not labeled as positive expected value.
-8. Railway remains blocked until the owner selects an implementation and approves spend inside the 35 USD ceiling.
+8. Create the Railway project only after the owner selects which implementation to host. The approved maximum is USD 35 per month. Acceptance: one web service, one worker, and one PostgreSQL database, with the measured monthly estimate inside that cap, and no second copy of the stack.
 
 The pull request that carries this report is a draft. It is not a request to merge.
+
+## Owner decisions after this report
+
+On 2026-11-30 the owner confirmed two items that this report had left open:
+
+- `1wunderkind/tailedge-terminal` stays public.
+- The infrastructure ceiling of USD 35 per month is the approved maximum.
+
+No Railway project was created with that approval. This environment still has no Railway CLI or credentials. Hosting this draft waits until the owner selects the implementation to run and this agent can reach a Railway account. Spend then stays inside the cap.
