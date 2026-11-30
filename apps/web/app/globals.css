@@ -29,3 +29,22 @@ li {
 .muted {
   color: #9aa6b8;
 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid #2a3340;
+  vertical-align: top;
+}
+
+th {
+  color: #9aa6b8;
+  font-weight: 560;
+}
