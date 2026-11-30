@@ -174,7 +174,7 @@ Package builds and `next build` (Next.js 15.5.29) completed with exit code 0. Ro
 
 Skipped tests: none. PostgreSQL migration apply was not a Vitest case because no server was available. The SQL file is checked by `migrationProblems` and that test passed. WebSocket reconnect, worker restart against a database, and UI end-to-end tests were not written because those behaviors are not implemented. They are not counted as passes.
 
-The live smoke script is `scripts/polymarket-readonly-smoke.mjs`. It is not part of CI. CI (`.github/workflows/ci.yml`) runs lint, typecheck, test, and build on Node 22. That workflow has not run yet because the branch push happens with this report.
+The live smoke script is `scripts/polymarket-readonly-smoke.mjs`. It is not part of CI. CI (`.github/workflows/ci.yml`) runs lint, typecheck, test, and build on Node 22. The first Actions run on `b40f609` failed lint on the generated `apps/web/next-env.d.ts` triple-slash reference. That file is now ignored by ESLint because Next.js rewrites it.
 
 ## Quantitative research findings
 

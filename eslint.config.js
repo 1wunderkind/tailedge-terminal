@@ -9,6 +9,7 @@ export default tseslint.config(
       "tests/fixtures/**",
       "coverage/**",
       "scripts/**",
+      "**/next-env.d.ts",
     ],
   },
   ...tseslint.configs.recommended,
