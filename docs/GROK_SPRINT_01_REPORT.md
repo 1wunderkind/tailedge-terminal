@@ -38,9 +38,9 @@ What did not happen:
 - Starting commit, and the commit this branch was created from: `b2eee4822d9d0f3590ed0f05d244addbf27be704` (`Initialize .env.example` on `main`).
 - Development branch: `grok/sprint-01`.
 - Foundation commit: `ebb1099ab251dc0e292e0bb6b335d5503c0f8522` (`Add the Sprint 01 research foundation.`).
-- Report commit: the commit that adds this file, recorded again at the tip after the draft pull request exists.
-- Pull request: draft into `main`. The URL is written into this file once GitHub returns it.
-- Push: `git push -u origin grok/sprint-01` follows these commits.
+- Report commit: `ebb800e3538b8850156614b69c963c7eadea7a38` (`Record the Sprint 01 completion report.`).
+- Draft pull request: https://github.com/1wunderkind/tailedge-terminal/pull/3
+- Push: `git push -u origin grok/sprint-01` succeeded. `main` was not updated. The tip commit after this section records the pull request URL.
 - Remote branches left untouched: `main`, `claude/sprint-01-foundation` (`e62a2e0d3a1149555cdd55044907d1e690d9df21`), `claude/sprint-02-ingestion` (`430430b01fb96ed5bf7c2159c07ad5968a56cf45`). Their files were not read.
 - Visibility check: `gh repo view 1wunderkind/tailedge-terminal` reported `visibility: PUBLIC` and `isPrivate: false`. The approved decision log says private. Visibility was not changed.
 - WeatherEdge paths confirmed on `main` by directory listing, read-only: `packages/providers/src/polymarket/gamma.ts`, `clob.ts`, `mapper.ts`; `packages/core/src/vwap.ts`, `paper.ts`; `apps/web/src/server/runtime.ts`; `apps/web/src/components/Sidebar.tsx`; `docs/ARCHITECTURE.md`. `gamma.ts`, `clob.ts`, and `vwap.ts` were read. `clob.ts` substitutes `Date.now()` when a book timestamp does not parse. TailEdge rejects that book instead. Nothing was written to WeatherEdge or CryptoEdge.
