@@ -1,9 +1,7 @@
 # Deployment plan
 Private repo 1wunderkind/tailedge-terminal, main. Proposed Railway project tailedge, isolated web/worker/Postgres, European region if available. Docker builds, CI tests, health endpoints, secrets via environment, migration lock, backups and rollback. No paid resources authorized yet. Verify current pricing and obtain separate provisioning approval. Never touch WeatherEdge.
 
-> **Repository visibility discrepancy (2026-11-28):** GitHub currently reports `1wunderkind/tailedge-terminal` as
-> **public**, while this plan and the decision log describe it as private. Visibility has not been changed;
-> it is the owner's decision (mandate §34). Until it is resolved, treat everything committed here as public.
+> **Repository visibility:** public since 2026-11-30 (owner decision D-O-01). The original plan above said private.
 
 ---
 

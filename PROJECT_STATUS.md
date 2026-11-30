@@ -44,9 +44,10 @@ TailEdge projected at ≈ USD 19–29/month (estimate, `docs/DEPLOYMENT.md`); me
 
 ## Blockers and open questions
 1. WeatherEdge / CryptoEdge repos not readable by the session (code reuse audit pending).
-2. Repository visibility: GitHub reports public; docs say private (owner decision).
-3. Whether the USD 35 ceiling includes a share of the Railway subscription (owner decision).
-4. Origin of the WebSocket's unsolicited 1006 drops not determined (handled by reconnects).
+2. Origin of the WebSocket's unsolicited 1006 drops not determined (handled by reconnects).
+3. ~0.24% same-timestamp WS/REST mismatches unexplained (mitigation: REST reconciliation with re-seed before WS feeds the scanner).
+
+Resolved 2026-11-30 by the owner: repository public (D-O-01), budget scope confirmed (D-O-02), Railway provisioning approved (D-O-03).
 
 ## Next
 1. Dockerfiles for worker and web; provisioning request with measured costs (needs owner approval).
