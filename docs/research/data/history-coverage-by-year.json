@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2026-11-28T22:59:24.004Z",
+  "perQuarter": 15,
+  "minVolume": 10000,
+  "byYear": [
+    {
+      "year": 2020,
+      "sampled": 17,
+      "normalized": 17,
+      "versions": {
+        "v1": 17
+      },
+      "rejectCodes": [],
+      "outcome": {
+        "NO": 11,
+        "YES": 6,
+        "SPLIT": 0,
+        "unresolved": 0,
+        "error": 0
+      },
+      "priceHistoryAvailable": 0,
+      "priceHistory3hAvailable": 0,
+      "coverageMedian": null,
+      "coverageP10": null,
+      "firstPointDelayDaysMedian": null,
+      "earliestPricePoint": null,
+      "tradesInFirst30d": 0,
+      "tradesChecked": 17,
+      "tradesAny": 0
+    },
+    {
+      "year": 2021,
+      "sampled": 60,
+      "normalized": 60,
+      "versions": {
+        "v1": 60
+      },
+      "rejectCodes": [],
+      "outcome": {
+        "NO": 41,
+        "YES": 18,
+        "SPLIT": 0,
+        "unresolved": 0,
+        "error": 1
+      },
+      "priceHistoryAvailable": 0,
+      "priceHistory3hAvailable": 0,
+      "coverageMedian": null,
+      "coverageP10": null,
+      "firstPointDelayDaysMedian": null,
+      "earliestPricePoint": null,
+      "tradesInFirst30d": 0,
+      "tradesChecked": 60,
+      "tradesAny": 0
+    },
+    {
+      "year": 2022,
+      "sampled": 60,
+      "normalized": 59,
+      "versions": {
+        "v1": 60
+      },
+      "rejectCodes": [
+        "MARKET_ASSET_IDS_MISSING"
+      ],
+      "outcome": {
+        "NO": 35,
+        "YES": 22,
+        "SPLIT": 1,
+        "unresolved": 0,
+        "error": 1
+      },
+      "priceHistoryAvailable": 1,
+      "priceHistory3hAvailable": 1,
+      "coverageMedian": 0,
+      "coverageP10": 0,
+      "firstPointDelayDaysMedian": 399.02161741898146,
+      "earliestPricePoint": "2023-02-22T00:00:00.000Z",
+      "tradesInFirst30d": 0,
+      "tradesChecked": 59,
+      "tradesAny": 0
+    },
+    {
+      "year": 2023,
+      "sampled": 60,
+      "normalized": 60,
+      "versions": {
+        "v1": 60
+      },
+      "rejectCodes": [],
+      "outcome": {
+        "NO": 30,
+        "YES": 28,
+        "SPLIT": 1,
+        "unresolved": 0,
+        "error": 1
+      },
+      "priceHistoryAvailable": 43,
+      "priceHistory3hAvailable": 43,
+      "coverageMedian": 0.9896518476139261,
+      "coverageP10": 0.8475802749329319,
+      "firstPointDelayDaysMedian": 0.435653125,
+      "earliestPricePoint": "2022-12-16T00:00:00.000Z",
+      "tradesInFirst30d": 4,
+      "tradesChecked": 60,
+      "tradesAny": 4
+    },
+    {
+      "year": 2024,
+      "sampled": 60,
+      "normalized": 60,
+      "versions": {
+        "v1": 60
+      },
+      "rejectCodes": [],
+      "outcome": {
+        "NO": 42,
+        "YES": 16,
+        "SPLIT": 2,
+        "unresolved": 0,
+        "error": 0
+      },
+      "priceHistoryAvailable": 60,
+      "priceHistory3hAvailable": 60,
+      "coverageMedian": 0.9945386509359069,
+      "coverageP10": 0.6126530554182681,
+      "firstPointDelayDaysMedian": 0.3520009837962963,
+      "earliestPricePoint": "2022-11-18T00:00:00.000Z",
+      "tradesInFirst30d": 48,
+      "tradesChecked": 60,
+      "tradesAny": 48
+    },
+    {
+      "year": 2025,
+      "sampled": 60,
+      "normalized": 60,
+      "versions": {
+        "v1": 60
+      },
+      "rejectCodes": [],
+      "outcome": {
+        "NO": 51,
+        "YES": 9,
+        "SPLIT": 0,
+        "unresolved": 0,
+        "error": 0
+      },
+      "priceHistoryAvailable": 60,
+      "priceHistory3hAvailable": 60,
+      "coverageMedian": 0.9988283175259044,
+      "coverageP10": 0.9868745213049592,
+      "firstPointDelayDaysMedian": 0.22050056712962962,
+      "earliestPricePoint": "2024-01-17T00:00:00.000Z",
+      "tradesInFirst30d": 60,
+      "tradesChecked": 60,
+      "tradesAny": 60
+    },
+    {
+      "year": 2026,
+      "sampled": 60,
+      "normalized": 60,
+      "versions": {
+        "v1": 60
+      },
+      "rejectCodes": [],
+      "outcome": {
+        "NO": 43,
+        "YES": 11,
+        "SPLIT": 6,
+        "unresolved": 0,
+        "error": 0
+      },
+      "priceHistoryAvailable": 60,
+      "priceHistory3hAvailable": 60,
+      "coverageMedian": 0.9971373701658021,
+      "coverageP10": 0.8742063998217976,
+      "firstPointDelayDaysMedian": 0.4517892476851852,
+      "earliestPricePoint": "2025-01-04T00:00:00.000Z",
+      "tradesInFirst30d": 60,
+      "tradesChecked": 60,
+      "tradesAny": 60
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "minutes": 60,
+  "startedAt": "2026-11-28T22:35:50.644Z",
+  "finishedAt": "2026-11-28T23:35:50.645Z",
+  "assets": 100,
+  "connects": 6,
+  "unsolicitedCloses": [
+    {
+      "code": 1006,
+      "reason": "",
+      "atMin": 15.99
+    },
+    {
+      "code": 1006,
+      "reason": "",
+      "atMin": 27.19
+    },
+    {
+      "code": 1006,
+      "reason": "",
+      "atMin": 29.78
+    }
+  ],
+  "forcedCloses": 2,
+  "messages": 464228,
+  "bookEvents": 1301,
+  "priceChanges": 462811,
+  "otherEvents": {
+    "last_trade_price": 350,
+    "tick_size_change": 4
+  },
+  "pongs": 356,
+  "maxPongGapMs": 20002,
+  "recon": {
+    "match": 284,
+    "race": 4,
+    "divergent": 7,
+    "restError": 0,
+    "notYetLocal": 0
+  },
+  "recoveryMs": [
+    2314,
+    2391
+  ],
+  "dynamicSubscribe": {
+    "asset": "34414523365962096823552934878946786033667604199383764236771521226547757293542",
+    "snapshotReceived": true,
+    "msAfter": "≤10000",
+    "snapshots": 1
+  },
+  "dynamicUnsubscribe": {
+    "asset": "34414523365962096823552934878946786033667604199383764236771521226547757293542",
+    "updatesAfterUnsubscribe": 0,
+    "windowMs": 300000
+  },
+  "wsBookTsLagMs": {
+    "n": 1301,
+    "p50": 104,
+    "p90": 24485,
+    "max": 1061628
+  },
+  "perAsset": {
+    "withSnapshot": 100
+  }
+}

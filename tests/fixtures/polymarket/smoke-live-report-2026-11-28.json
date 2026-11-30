@@ -1,0 +1,138 @@
+{
+  "startedAt": "2026-11-28T22:19:05.081Z",
+  "finishedAt": "2026-11-28T22:19:06.264Z",
+  "results": [
+    {
+      "check": "gamma.listMarkets 3 pages",
+      "ok": true,
+      "detail": {
+        "pages": 3,
+        "valid": 300,
+        "invalid": 0,
+        "duplicates": 0,
+        "complete": false,
+        "issues": [
+          {
+            "code": "PAGINATION_PAGE_LIMIT_REACHED",
+            "message": "Stopped after maxPages=3",
+            "severity": "warning"
+          }
+        ],
+        "normalizedBinary": 300,
+        "rejected": 0,
+        "rejectCodes": {}
+      }
+    },
+    {
+      "check": "clob.getBooks batch (No tokens)",
+      "ok": true,
+      "detail": {
+        "requested": 20,
+        "returned": 20,
+        "withBlockingIssues": 0,
+        "ladders": [
+          {
+            "question": "Xi Jinping out before 2027?",
+            "top": {
+              "bestBid": "0.986",
+              "bestAsk": "0.987",
+              "midpoint": "0.9865",
+              "spread": "0.001"
+            },
+            "sourceTs": "2026-11-28T22:18:40.350Z",
+            "receiptLagMs": 25448,
+            "ladder": [
+              {
+                "usdc": "100",
+                "vwap": "0.987",
+                "allIn": "0.98712831",
+                "levels": 1,
+                "insufficient": false
+              },
+              {
+                "usdc": "1000",
+                "vwap": "0.987",
+                "allIn": "0.98712831",
+                "levels": 1,
+                "insufficient": false
+              }
+            ]
+          },
+          {
+            "question": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
+            "top": {
+              "bestBid": "0.91",
+              "bestAsk": "0.916",
+              "midpoint": "0.913",
+              "spread": "0.006"
+            },
+            "sourceTs": "2026-11-28T22:18:57.434Z",
+            "receiptLagMs": 8364,
+            "ladder": [
+              {
+                "usdc": "100",
+                "vwap": "0.91687860527213268862",
+                "allIn": "0.92068921136254836214",
+                "levels": 2,
+                "insufficient": false
+              },
+              {
+                "usdc": "1000",
+                "vwap": "0.91779485102183258837",
+                "allIn": "0.92156717362219269362",
+                "levels": 5,
+                "insufficient": false
+              }
+            ]
+          },
+          {
+            "question": "Will Alexandria Ocasio-Cortez win the 2028 Democratic presidential nomination?",
+            "top": {
+              "bestBid": "0.829",
+              "bestAsk": "0.83",
+              "midpoint": "0.8295",
+              "spread": "0.001"
+            },
+            "sourceTs": "2026-11-28T22:19:03.134Z",
+            "receiptLagMs": 2664,
+            "ladder": [
+              {
+                "usdc": "100",
+                "vwap": "0.83",
+                "allIn": "0.837055",
+                "levels": 1,
+                "insufficient": false
+              },
+              {
+                "usdc": "1000",
+                "vwap": "0.83",
+                "allIn": "0.837055",
+                "levels": 1,
+                "insufficient": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "clob.getBook single",
+      "ok": true,
+      "detail": {
+        "issues": [],
+        "hash": "60ae477da4377b277c461fcd1be35bb7d19fae7b"
+      }
+    },
+    {
+      "check": "data.tokens resolution (nuclear 2024 -> NO)",
+      "ok": true,
+      "detail": {
+        "conditionId": "0x2efa6f490f03e75f573d2c4a90bf24e71fa6db5878ca09fd3b6698e3d4a293b4",
+        "outcome": "NO",
+        "basis": "tokens.final_price",
+        "confidence": "documented",
+        "wasDisputed": null
+      }
+    }
+  ]
+}

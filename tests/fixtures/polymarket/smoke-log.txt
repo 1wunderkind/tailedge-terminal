@@ -1,0 +1,47 @@
+2026-11-28T21:59:05Z 200 97297B gamma_events_keyset_open https://gamma-api.polymarket.com/events/keyset?closed=false&limit=5
+2026-11-28T21:59:05Z 200 29429B gamma_markets_open https://gamma-api.polymarket.com/markets?closed=false&limit=5
+2026-11-28T21:59:05Z 200 29674B gamma_markets_keyset_open https://gamma-api.polymarket.com/markets/keyset?closed=false&limit=5
+2026-11-28T21:59:05Z 200 23695B gamma_markets_closed https://gamma-api.polymarket.com/markets?closed=true&limit=5
+2026-11-28T21:59:05Z 200 7828B gamma_tags https://gamma-api.polymarket.com/tags?limit=50
+2026-11-28T21:59:06Z 200 10B clob_time https://clob.polymarket.com/time
+2026-11-28T21:59:06Z 200 894B data_status https://data-api.polymarket.com/v2/status
+2026-11-28T21:59:06Z 410 159B data_v1_positions_retired https://data-api.polymarket.com/positions?user=0x0000000000000000000000000000000000000000
+2026-11-28T21:59:23Z 200 5411B clob_book_xi_no https://clob.polymarket.com/book?token_id=25659310674993675562345759665114759892400026242514633218387667107987341231962
+2026-11-28T21:59:24Z 404 59B clob_book_invalid_token https://clob.polymarket.com/book?token_id=123
+2026-11-28T21:59:24Z 200 17B clob_midpoint_xi_no https://clob.polymarket.com/midpoint?token_id=25659310674993675562345759665114759892400026242514633218387667107987341231962
+2026-11-28T21:59:24Z 200 18B clob_price_xi_no_buy https://clob.polymarket.com/price?token_id=25659310674993675562345759665114759892400026242514633218387667107987341231962&side=BUY
+2026-11-28T21:59:24Z 200 19B clob_spread_xi_no https://clob.polymarket.com/spread?token_id=25659310674993675562345759665114759892400026242514633218387667107987341231962
+2026-11-28T21:59:24Z 200 18B clob_fee_rate_xi_no https://clob.polymarket.com/fee-rate?token_id=25659310674993675562345759665114759892400026242514633218387667107987341231962
+2026-11-28T21:59:24Z 200 28B clob_tick_size_xi_no https://clob.polymarket.com/tick-size?token_id=25659310674993675562345759665114759892400026242514633218387667107987341231962
+2026-11-28T21:59:24Z 200 clob_books_batch POST /books
+2026-11-28T21:59:25Z 200 65136B data_prices_history_xi_no_max https://data-api.polymarket.com/v2/prices-history?token_id=25659310674993675562345759665114759892400026242514633218387667107987341231962&interval=max
+2026-11-28T21:59:25Z 200 1660B data_prices_history_xi_no_1d_1h https://data-api.polymarket.com/v2/prices-history?token_id=25659310674993675562345759665114759892400026242514633218387667107987341231962&interval=1d&bucket_seconds=3600
+2026-11-28T21:59:25Z 200 26654B clob_prices_history_legacy https://clob.polymarket.com/prices-history?market=25659310674993675562345759665114759892400026242514633218387667107987341231962&interval=max&fidelity=720
+2026-11-28T21:59:48Z 200 338B gamma_public_profile_momom https://gamma-api.polymarket.com/public-profile?address=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a
+2026-11-28T21:59:48Z 200 815B data_user_stats_momom https://data-api.polymarket.com/v2/user-stats?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a
+2026-11-28T21:59:48Z 200 90B data_value_momom https://data-api.polymarket.com/v2/value?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a
+2026-11-28T21:59:48Z 200 9231B data_positions_open_momom https://data-api.polymarket.com/v2/positions?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a&limit=100
+2026-11-28T21:59:48Z 200 54845B data_positions_closed_momom https://data-api.polymarket.com/v2/positions?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a&status=CLOSED&limit=100
+2026-11-28T21:59:49Z 200 67162B data_activity_momom_p1 https://data-api.polymarket.com/v2/activity?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a&limit=100
+2026-11-28T21:59:49Z 200 13219167B data_user_pnl_momom https://data-api.polymarket.com/v2/user-pnl?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a&interval=all
+2026-11-28T21:59:49Z 200 2164B data_leaderboard_geo https://data-api.polymarket.com/v2/leaderboard?time_period=ALL&category=POLITICS&limit=10
+2026-11-28T22:09:46Z 200 14019B gamma_markets_closed_oldest
+2026-11-28T22:09:47Z 200 14019B gamma_markets_closed_oldest_by_id
+2026-11-28T22:10:00Z 200 449B data_resolutions_2020_biden
+2026-11-28T22:10:01Z 200 464B data_resolutions_2024_nuke
+2026-11-28T22:10:01Z 200 465B data_resolutions_2025_taiwan
+2026-11-28T22:10:01Z 200 1339B data_tokens_2024_nuke
+2026-11-28T22:10:01Z 200 87B data_prices_history_2020_biden_max
+2026-11-28T22:10:02Z 200 24273B data_prices_history_2024_nuke_no_max
+2026-11-28T22:10:02Z 200 4218B data_trades_2024_nuke_p1
+2026-11-28T22:10:02Z 200 83B data_trades_2020_biden_p1
+2026-11-28T22:10:02Z 404 59B clob_book_closed_nuke
+2026-11-28T22:10:03Z 200 3B gamma_market_clarifications_xi
+2026-11-28T22:10:03Z 200 4494B data_holders_xi
+2026-11-28T22:59:20Z 200 4220B gamma_market_gta_china_taiwan_split
+2026-11-28T22:59:20Z 200 1341B data_tokens_gta_china_taiwan_split
+2026-11-28T22:59:21Z 200 498B data_resolutions_gta_china_taiwan_split
+2026-11-28T23:02:40Z 200 1423B data_tokens_fractional_236507
+2026-11-28T23:02:40Z 200 455B data_resolutions_fractional_236507
+2026-11-28T23:02:41Z 200 1497B data_tokens_fractional_243546
+2026-11-28T23:02:41Z 200 399B data_resolutions_fractional_243546

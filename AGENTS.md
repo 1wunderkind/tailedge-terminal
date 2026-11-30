@@ -1,2 +1,4 @@
 # Agent instructions
 Read docs/MASTER_SPECIFICATION.md, docs/ARCHITECTURE.md and PROJECT_STATUS.md before changes. Use TypeScript, deterministic pure quantitative functions, validated provider adapters, SQL migrations and tests. Never modify WeatherEdge or share its secrets or database. No live execution, signing or trading credentials. Fail closed on missing data, stale books, uncertain forecasts and unavailable durable ledger. Never fabricate data. Commit tested milestones, document blockers and update PROJECT_STATUS.md. No paid provisioning without separate approval; infrastructure ceiling $35/month. Keep secrets out of Git.
+
+Claude Code: see also CLAUDE.md (consistent with this file) and docs/EXPANDED_MASTER_MANDATE.md (full owner mandate). Verified API facts: docs/PHASE_0_API_VALIDATION.md.

@@ -1,0 +1,49 @@
+{
+  "minutes": 20,
+  "startedAt": "2026-11-28T23:03:49.518Z",
+  "finishedAt": "2026-11-28T23:23:49.519Z",
+  "assets": 100,
+  "connects": 3,
+  "unsolicitedCloses": [],
+  "forcedCloses": 2,
+  "messages": 146618,
+  "bookEvents": 425,
+  "priceChanges": 146311,
+  "otherEvents": {
+    "last_trade_price": 62
+  },
+  "pongs": 117,
+  "maxPongGapMs": 20001,
+  "recon": {
+    "match": 95,
+    "restNewer": 0,
+    "restOlder": 0,
+    "sameTsDiffer": 0,
+    "restError": 0,
+    "notYetLocal": 0
+  },
+  "recoveryMs": [
+    2353,
+    2403
+  ],
+  "dynamicSubscribe": {
+    "asset": "65522300783941941195397216501000123212688046781591407741543360908052351838166",
+    "snapshotReceived": true,
+    "msAfter": "≤10000",
+    "snapshots": 1
+  },
+  "dynamicUnsubscribe": {
+    "asset": "65522300783941941195397216501000123212688046781591407741543360908052351838166",
+    "updatesAfterUnsubscribe": 0,
+    "windowMs": 300000
+  },
+  "wsBookTsLagMs": {
+    "n": 425,
+    "p50": 1259,
+    "p90": 42073,
+    "max": 1067280
+  },
+  "perAsset": {
+    "withSnapshot": 100
+  }
+}

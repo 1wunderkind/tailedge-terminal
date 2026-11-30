@@ -1,2 +1,30 @@
 # Decisions
 2026-11-28: private standalone repo; separate Railway project; TypeScript/npm workspace; Next.js API/UI and independent worker; PostgreSQL SQL migrations; no Redis initially; research/paper only; $35 monthly infrastructure ceiling; no paid provisioning yet. Architecture and retention are provisional pending tests and measured costs.
+
+## Sprint 01 (Claude Code, 2026-11-28)
+
+| ID | Date | Decision | Rationale | Status |
+|---|---|---|---|---|
+| D-S01-01 | 2026-11-28 | Build Sprint 01 in a local staging repo because the session could not read `1wunderkind/tailedge-terminal`. | Keep Phase 0/1 work moving; the code depends only on the mandate. | Done: reconciled with the existing 20 docs on branch `claude/sprint-01-foundation` once read access appeared |
+| D-S01-02 | 2026-11-28 | Use Data API **v2** exclusively. | v1 retired 2026-11-02 (live 410). | Final |
+| D-S01-03 | 2026-11-28 | Select asset ids by `version` (v1 → `clobTokenIds`, v2 → `positionIds`); identify No by label. | Docs: both arrays may be populated. Mandate forbids index assumptions. | Final |
+| D-S01-04 | 2026-11-28 | Fee model `rate × (p(1−p))^exponent × shares` from Gamma `feeSchedule`; unknown config blocks signals. | Matches documented formula for exponent = 1 (all observed). Exponent semantics undocumented. | Assumption, re-verify |
+| D-S01-05 | 2026-11-28 | `decimal.js` for book/VWAP/fees; plain `number` for probability research maths. | Exact money arithmetic. Probabilities do not need exact decimals. | Final |
+| D-S01-06 | 2026-11-28 | Resolution primary source `/v2/tokens` (`final_price`). `/v2/resolutions` is audit only; UMA `price` mapping marked `inferred`. | Tokens endpoint is label-explicit; UMA encoding is undocumented by Polymarket. | Final |
+| D-S01-07 | 2026-11-28 | Do not use the CLOB book `timestamp` alone for freshness. | Observed 2.6–25 s lag on quiet books; likely last-change time. | Hypothesis, verify Sprint 02 |
+| D-S01-08 | 2026-11-28 | PostgreSQL job leases + `SKIP LOCKED`; no Redis. | Mandate §9; verified with concurrent claim test. | Final |
+| D-S01-09 | 2026-11-28 | Vitest 5.1, TypeScript 5.9, Zod 4.6. | Earlier Vitest/Zod versions had open advisories (critical tinypool, high zod). `npm audit`: 0 vulnerabilities. TS 7 avoided (new compiler, not needed). | Final |
+| D-S01-10 | 2026-11-28 | Live API calls never run in the default test suite; `scripts/smoke-live.ts` is opt-in. | Deterministic CI; avoids unintended load. | Final |
+| D-S01-11 | 2026-11-28 | Reference wallet `momom` = `0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a` (verified). | Unique profile name match, address prefix/suffix match, exact numeric reconciliation. | Final |
+
+## Sprint 02 (research items run in the Sprint 01 session, 2026-11-28)
+
+| ID | Date | Decision | Rationale | Status |
+|---|---|---|---|---|
+| D-S02-01 | 2026-11-28 | Book freshness = time since last **confirmation** (`assessBookFreshness`); provider book timestamp kept as "last change". | Experiment: timestamp changed with the hash in 1,897/1,897 cases and stayed frozen for hours on unchanged books (`docs/research/BOOK_TIMESTAMP_SEMANTICS.md`). Supersedes hypothesis D-S01-07. | Final |
+| D-S02-02 | 2026-11-28 | WebSocket adapter: initial subscription ≤ 750 assets, further assets via dynamic `subscribe` batches; verify a snapshot per asset; never apply deltas without one. | Measured: 751+ in the initial message silently drops snapshots while deltas continue; dynamic subscribes are not capped at 750. | Final; per-connection ceiling > 1,250 untested |
+| D-S02-03 | 2026-11-28 | Resolution model adds `FRACTIONAL` with an explicit `noPayout`; migration 0002 (additive) adds a consistency-checked `no_payout` column. | Observed real payouts of 0.9/0.1, 0.04451/0.95549 and 0.2/0.8. | Final |
+| D-S02-04 | 2026-11-28 | Flag rules containing a 50/50 clause (`RESOLUTION_SPLIT_CLAUSE`, warning) and require review before a market can qualify. | 13.3% of open Yes/No markets have such a clause. In "X before Y" race markets the split is the default outcome (China–Taiwan before GTA VI: No 0.82 → redeemed 0.50). | Final; edge-case vs default classification is Phase 3 |
+| D-S02-05 | 2026-11-28 | Do not infer category from `feeType`. | `zero_fees` covered ~470 GPU-rental markets, not only geopolitics. | Final; tag-based classification in backlog |
+| D-S02-06 | 2026-11-28 | Historical price studies start with markets ending 2023; trade-level studies with markets closed from Dec 2023. | Coverage scan of 376 markets (`docs/research/HISTORICAL_DATA_COVERAGE.md`). | Final |
+| D-S02-07 | 2026-11-28 | UMA `price` mapping 0 / 5e17 / 1e18 kept but still labelled `inferred`; `/v2/tokens` remains authoritative. | Corroborated on 5 markets; undocumented by Polymarket; sentinel `"69"` seen on an emergency resolution. | Final |

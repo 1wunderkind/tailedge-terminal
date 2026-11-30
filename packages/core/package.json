@@ -1,0 +1,13 @@
+{
+  "name": "@tailedge/core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tailedge/shared": "0.1.0",
+    "decimal.js": "^10.4.3"
+  }
+}

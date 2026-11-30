@@ -1,0 +1,248 @@
+{
+ "ws-sub-limit": {
+  "at": "2026-11-28T22:40:58.222Z",
+  "waitSec": 45,
+  "results": [
+   {
+    "requested": 500,
+    "distinctSnapshots": 500,
+    "coverage": 1,
+    "messages": 4792,
+    "mb": 4.7,
+    "firstSnapshotMs": 1372,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 2000,
+    "distinctSnapshots": 2,
+    "coverage": 0.001,
+    "messages": 10495,
+    "mb": 6.5,
+    "firstSnapshotMs": 22004,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 5000,
+    "distinctSnapshots": 4,
+    "coverage": 0.0008,
+    "messages": 25508,
+    "mb": 15.7,
+    "firstSnapshotMs": 17525,
+    "closedEarly": null,
+    "nonJson": []
+   }
+  ]
+ },
+ "ws-sub-limit-bisect": {
+  "at": "2026-11-28T22:43:47.440Z",
+  "waitSec": 40,
+  "results": [
+   {
+    "requested": 750,
+    "distinctSnapshots": 750,
+    "coverage": 1,
+    "messages": 5395,
+    "mb": 5.6,
+    "firstSnapshotMs": 1383,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 1000,
+    "distinctSnapshots": 4,
+    "coverage": 0.004,
+    "messages": 6290,
+    "mb": 4,
+    "firstSnapshotMs": 24225,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 1250,
+    "distinctSnapshots": 6,
+    "coverage": 0.0048,
+    "messages": 8397,
+    "mb": 5.2,
+    "firstSnapshotMs": 11248,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 1500,
+    "distinctSnapshots": 2,
+    "coverage": 0.0013333333333333333,
+    "messages": 8588,
+    "mb": 5.3,
+    "firstSnapshotMs": 26663,
+    "closedEarly": null,
+    "nonJson": []
+   }
+  ]
+ },
+ "ws-sub-limit-bisect2": {
+  "at": "2026-11-28T22:45:54.285Z",
+  "waitSec": 30,
+  "results": [
+   {
+    "requested": 800,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 3752,
+    "mb": 2.3,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 900,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 4362,
+    "mb": 2.7,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 950,
+    "distinctSnapshots": 2,
+    "coverage": 0.002105263157894737,
+    "messages": 4281,
+    "mb": 2.6,
+    "firstSnapshotMs": 11943,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 999,
+    "distinctSnapshots": 2,
+    "coverage": 0.002002002002002002,
+    "messages": 4505,
+    "mb": 2.8,
+    "firstSnapshotMs": 3319,
+    "closedEarly": null,
+    "nonJson": []
+   }
+  ]
+ },
+ "ws-sub-limit-bisect3": {
+  "at": "2026-11-28T22:47:18.731Z",
+  "waitSec": 25,
+  "results": [
+   {
+    "requested": 760,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 3079,
+    "mb": 1.9,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 775,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 3821,
+    "mb": 2.4,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 790,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 3462,
+    "mb": 2.1,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   }
+  ]
+ },
+ "ws-sub-limit-alt": {
+  "at": "2026-11-28T22:48:34.956Z",
+  "waitSec": 25,
+  "results": [
+   {
+    "requested": 500,
+    "distinctSnapshots": 500,
+    "coverage": 1,
+    "messages": 1941,
+    "mb": 2,
+    "firstSnapshotMs": 1029,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 750,
+    "distinctSnapshots": 750,
+    "coverage": 1,
+    "messages": 3501,
+    "mb": 3.4,
+    "firstSnapshotMs": 1220,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 800,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 4181,
+    "mb": 2.6,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   }
+  ]
+ },
+ "ws-sub-limit-bisect4": {
+  "at": "2026-11-28T22:50:05.356Z",
+  "waitSec": 20,
+  "results": [
+   {
+    "requested": 751,
+    "distinctSnapshots": 2,
+    "coverage": 0.002663115845539281,
+    "messages": 2498,
+    "mb": 1.5,
+    "firstSnapshotMs": 1602,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 753,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 3032,
+    "mb": 1.9,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 755,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 3386,
+    "mb": 2.1,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   },
+   {
+    "requested": 757,
+    "distinctSnapshots": 0,
+    "coverage": 0,
+    "messages": 3268,
+    "mb": 2,
+    "firstSnapshotMs": null,
+    "closedEarly": null,
+    "nonJson": []
+   }
+  ]
+ }
+}
