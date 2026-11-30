@@ -26,7 +26,7 @@
 ## Not implemented
 Forecasting (Phase 3), paper portfolios and ledger (Phase 4), wallet and structural research modules (Phase 5), backtesting (Phase 6),
 category classification from event tags, versioned filter profiles in `settings`, WebSocket ingestion inside the worker
-(adapter exists and is tested; REST refresh feeds the scanner today), Dockerfiles, deployment.
+(adapter exists and is tested; REST refresh feeds the scanner today), database backups.
 
 ## Research status
 - Reference wallet verified (`0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a`); case study reproduced exactly; not evidence of skill.
@@ -41,7 +41,7 @@ category classification from event tags, versioned filter profiles in `settings`
 ## Infrastructure
 Railway project `tailedge` (europe-west4), provisioned 2026-11-30 with owner approval (D-O-03): Postgres 18, `worker`, `web`
 (`web-production-22170ac0.up.railway.app`), following branch `claude/sprint-02-ingestion` until PRs #1/#2 merge.
-First production cycle succeeded (24,454 markets, 2,203 candidate books). First-hour usage suggests ≈ USD 14–16/month
+First production cycle succeeded (24,454 markets, 2,203 candidate books). First-hour usage suggests ≈ USD 11/month
 (re-measure after a week). Details: `docs/DEPLOYMENT.md`. Open: backups + restore test, usage alerts.
 
 ## Blockers and open questions
@@ -52,7 +52,7 @@ First production cycle succeeded (24,454 markets, 2,203 candidate books). First-
 Resolved 2026-11-30 by the owner: repository public (D-O-01), budget scope confirmed (D-O-02), Railway provisioning approved (D-O-03).
 
 ## Next
-1. Dockerfiles for worker and web; provisioning request with measured costs (needs owner approval).
+1. Production hygiene: daily backups + restore test, Railway usage alerts, cost re-measurement after a week.
 2. Category classification from event tags; versioned filter profiles in `settings`.
 3. WebSocket ingestion in the worker for candidate books, with REST reconciliation.
 4. Phase 3 groundwork: forecast and evidence schema, model/prompt versioning, calibration tables (paid AI stays disabled).

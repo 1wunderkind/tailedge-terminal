@@ -22,8 +22,9 @@ environment `production`, region **europe-west4**. PR deploys off.
 - **First production cycle (2026-11-30 12:37–12:41 UTC):** migrations 0001–0005 applied; discovery complete in 3 min 44 s
   (1,238 pages, 123,740 markets seen, 24,454 stored, 4,002 rejected, 95,284 sports out of scope); book refresh 2,203 candidate
   No books in 8.4 s, 0 quality failures. Web `/api/health` 200; all other routes 503 until the password hash is set.
-- **First-hour usage (first ~10 min of load, not representative):** worker 0.12 GB RAM, up to 0.39 vCPU during a cycle; web
-  0.05 GB; Postgres 0.78 GB RAM, 1.41 GB disk. At these levels ≈ USD 14–16/month, below the 19–29 projection; re-measure after a week.
+- **First-hour usage (first ~10 min of load, not representative):** worker 0.12 GB RAM max, CPU avg 0.03 (max 0.39) vCPU;
+  web 0.08 GB max; Postgres 0.78 GB RAM, 1.41 GB disk, CPU avg 0.01. Sustained at these levels: RAM 0.98 GB ≈ USD 9.8,
+  CPU ≈ 0.05 vCPU ≈ USD 1, disk ≈ USD 0.2 → **≈ USD 11/month**, below the 19–29 projection. Re-measure after a week.
 - Still to do: database backups and a restore test (§ Backups), Railway usage alerts below USD 35, measured cost after a week.
 
 ## Status (2026-11-28)
