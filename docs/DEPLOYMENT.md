@@ -5,6 +5,22 @@ Private repo 1wunderkind/tailedge-terminal, main. Proposed Railway project taile
 
 ---
 
+## Provisioned (2026-11-30, owner approval D-O-03)
+Railway project **`tailedge`** (`d0ed2249-55c0-41bf-827c-29dabe22c684`), private, workspace "1wunderkind's Projects",
+environment `production`, region **europe-west4**. PR deploys off.
+
+| Service | Source | Config | Status |
+|---|---|---|---|
+| `Postgres` | template `postgres` (`ghcr.io/railwayapp-templates/postgres-ssl:18`), Railway-generated password | volume `postgres-volume` (50 GB cap; billed on used storage only) | deployed |
+| `worker` | GitHub `1wunderkind/tailedge-terminal`, branch `claude/sprint-02-ingestion`, `apps/worker/Dockerfile` | `SCANNER_MODE=live`, `DATABASE_URL=${{Postgres.DATABASE_URL}}`, health `/health` on 8081, restart on failure (10), limits 1 vCPU / 1 GB, draining 30 s, watch: `apps/worker/**`, `packages/**`, `db/migrations/**`, lockfile | deployed; migrations 0001–0005 applied on first start |
+| `web` | same repo/branch, `apps/web/Dockerfile` | `DATABASE_URL` reference, `WEB_AUTH_USER=owner`, **no password hash** (owner sets it), health `/api/health`, limits 1 vCPU / 1 GB, watch: `apps/web/**`, `packages/**`, lockfile; public domain `web-production-22170ac0.up.railway.app` | deployed; serves 503 (fail closed) until the hash is set |
+
+- **Owner action:** set `WEB_AUTH_PASSWORD_SHA256` on the `web` service (Railway dashboard → web → Variables) to the hex SHA-256
+  of a password of your choice, e.g. `printf %s 'your password' | sha256sum`. No password was chosen or seen by the agent.
+- **Branch:** services follow `claude/sprint-02-ingestion` until PRs #1 and #2 are merged; then switch the source branch to `main`.
+- **First deploy failed** because Railway's builder rejects BuildKit secret mounts (fixed in `f9907aa`, build arg instead).
+- Still to do: database backups and a restore test (§ Backups), Railway usage alerts below USD 35, measured cost after a week.
+
 ## Status (2026-11-28)
 - **No TailEdge Railway resources exist.** `list-projects` shows 11 projects in workspace "1wunderkind's Projects"; none is named `tailedge`.
 - Railway access is available through the Railway MCP integration (authenticated as `1wunderkind`). It was **not**
