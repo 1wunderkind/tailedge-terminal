@@ -146,3 +146,13 @@ function parseOptionalUnit(value: unknown): number | null {
   if (value === null || value === undefined || value === "") return null;
   return parseUnit(value);
 }
+
+/** Prefer a valid book. A rejected socket book does not outrank a valid REST book. */
+export function chooseExecutableBook(
+  websocketBook: BookNormalization | null,
+  restBook: BookNormalization | null,
+): NormalizedBook | null {
+  const valid = [websocketBook, restBook].filter((book): book is NormalizedBook => book !== null && book.ok);
+  valid.sort((left, right) => right.sourceTimestampMs - left.sourceTimestampMs);
+  return valid[0] ?? null;
+}

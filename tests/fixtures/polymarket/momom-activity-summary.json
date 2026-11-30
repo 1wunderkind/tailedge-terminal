@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-11-30T13:43:18.245Z",
+  "endpoint": "GET https://data-api.polymarket.com/v2/activity?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a&limit=100",
+  "pages": 29,
+  "rows": 2807,
+  "hasMore": false,
+  "missingUsdc": 0,
+  "note": "Totals computed from the full live cursor walk. Individual rows are not stored. usdc is the sum of usdc_size.",
+  "byType": {
+    "YIELD": { "count": 322, "usdc": 6597.793, "usdcPresent": 322, "usdcMissing": 0 },
+    "TRADE": { "count": 2385, "usdc": 2122493.010992, "usdcPresent": 2385, "usdcMissing": 0 },
+    "REDEEM": { "count": 38, "usdc": 1240038.162217, "usdcPresent": 38, "usdcMissing": 0 },
+    "REWARD": { "count": 62, "usdc": 230.1286, "usdcPresent": 62, "usdcMissing": 0 }
+  }
+}
