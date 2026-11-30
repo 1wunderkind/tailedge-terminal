@@ -6,4 +6,6 @@ coverage/
 .env.*
 !.env.example
 *.log
+*.tsbuildinfo
+.turbo/
 

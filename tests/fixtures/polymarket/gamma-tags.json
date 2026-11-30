@@ -1,0 +1,45 @@
+{
+  "name": "gamma-tags",
+  "url": "https://gamma-api.polymarket.com/tags?limit=5",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:36:27.655Z",
+  "status": 200,
+  "body": [
+    {
+      "id": "101867",
+      "label": "product marekt fit",
+      "slug": "product-marekt-fit",
+      "createdAt": "2025-02-18T16:58:25.464578Z",
+      "updatedAt": "2026-04-17T17:23:11.67487Z"
+    },
+    {
+      "id": "1512",
+      "label": "caitlin clark",
+      "slug": "caitlin-clark",
+      "publishedAt": "2024-02-28 22:13:06.246+00",
+      "createdAt": "2024-02-28T22:13:09.166Z",
+      "updatedAt": "2026-04-17T17:23:11.676843Z"
+    },
+    {
+      "id": "100601",
+      "label": "virgins",
+      "slug": "virgins",
+      "createdAt": "2024-09-20T00:05:07.009054Z",
+      "updatedAt": "2026-04-17T17:23:11.678298Z"
+    },
+    {
+      "id": "101025",
+      "label": "Viktoria Plzen",
+      "slug": "viktoria-plzen",
+      "createdAt": "2024-10-22T03:44:31.174556Z",
+      "updatedAt": "2026-04-17T17:23:11.679752Z"
+    },
+    {
+      "id": "101457",
+      "label": "Jerry After Dark",
+      "slug": "jerry-after-dark",
+      "createdAt": "2024-12-10T22:54:59.949671Z",
+      "updatedAt": "2026-04-17T17:23:11.681137Z"
+    }
+  ]
+}

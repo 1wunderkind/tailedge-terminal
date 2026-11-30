@@ -1,0 +1,26 @@
+{
+  "name": "gamma-public-profile-momom.json",
+  "url": "https://gamma-api.polymarket.com/public-profile?address=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:41:28.020338Z",
+  "status": 200,
+  "body": {
+    "createdAt": "2024-06-29T05:33:31.374391Z",
+    "proxyWallet": "0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a",
+    "displayUsernamePublic": true,
+    "pseudonym": "Massive-Phase",
+    "name": "momom",
+    "users": [
+      {
+        "id": "572169",
+        "creator": false,
+        "mod": false,
+        "communityMod": false
+      }
+    ],
+    "verifiedBadge": false,
+    "takerTier": 0,
+    "takerTierName": "Tier 0",
+    "weightedVolume": 70.056042
+  }
+}

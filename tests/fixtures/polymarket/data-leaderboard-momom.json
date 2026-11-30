@@ -1,0 +1,20 @@
+{
+  "name": "data-leaderboard-momom.json",
+  "url": "https://data-api.polymarket.com/v2/leaderboard?user=0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a&time_period=all",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:41:28.400563Z",
+  "status": 200,
+  "body": {
+    "data": {
+      "user_id": "0x3c8ac6a99d9c7a41860aec2ae7520c7aaa68b45a",
+      "pnl": 98997.909904,
+      "volume": 2349234.187438001,
+      "rank_pnl": 2047,
+      "rank_volume": 10522,
+      "user_name": "momom",
+      "profile_image": "",
+      "x_username": "",
+      "verified": false
+    }
+  }
+}

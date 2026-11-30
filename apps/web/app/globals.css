@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+  background: #0e1116;
+  color: #e7ecf3;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  font-weight: 560;
+}
+
+p,
+li {
+  line-height: 1.5;
+}
+
+.muted {
+  color: #9aa6b8;
+}

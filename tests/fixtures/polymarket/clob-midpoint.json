@@ -1,0 +1,10 @@
+{
+  "name": "clob-midpoint",
+  "url": "https://clob.polymarket.com/midpoint?token_id=32338220190071351435772801779725302244575775216413325951443816017994629993401",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:36:27.655Z",
+  "status": 200,
+  "body": {
+    "mid": "0.016"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "data-v1-positions-probe",
+  "url": "https://data-api.polymarket.com/positions?user=0x0000000000000000000000000000000000000001&limit=1",
+  "method": "GET",
+  "observedAt": "2026-11-30T12:36:27.655Z",
+  "status": 410,
+  "body": {
+    "error": "Data API v1 has been retired",
+    "migration": "https://data-api.polymarket.com/v2/",
+    "docs": "https://docs.polymarket.com/api-reference/data-api/overview"
+  }
+}
