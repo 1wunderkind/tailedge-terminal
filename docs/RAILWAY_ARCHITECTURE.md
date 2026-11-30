@@ -1,6 +1,6 @@
 # Railway architecture (prepared, not provisioned)
 
-Status: signed in to Railway as the workspace owner on 2026-11-30. The Grok project is `tailedge-grok` (`df27a4d8-640b-4c27-865f-8b891f426af9`), dashboard https://railway.com/project/df27a4d8-640b-4c27-865f-8b891f426af9. It has a production environment and no services, volumes, or buckets. Claude Code's project `tailedge` (`d0ed2249-55c0-41bf-827c-29dabe22c684`) and WeatherEdge (`30a80e2d-e8e9-42bf-a587-078af7d22749`) were not modified.
+Status: `tailedge-grok` (`df27a4d8-640b-4c27-865f-8b891f426af9`) is running three services in `europe-west4`: Postgres, worker, and web. The web domain is https://web-production-eb443c7f.up.railway.app. `GET /api/health` returned research-only. The worker health check passed. `DATABASE_URL` is a reference to this project's Postgres. `EXECUTION_MODE=research` and `AI_ENABLED=false`. Claude's project `tailedge` was not modified.
 
 The workspace bill for 2026-11-23 through 2026-12-23 was about $20.25 used and about $52.35 estimated, mostly from other projects. No workspace usage limit was set, because that limit would also stop WeatherEdge and Claude's project. Services for `tailedge-grok` are not created yet, so this project is not adding spend.
 

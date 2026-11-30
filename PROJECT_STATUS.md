@@ -7,6 +7,6 @@ Owner decisions on 2026-11-30: the repository stays public, and the infrastructu
 
 Sprint 02 ingestion is on `grok/sprint-02-ingestion`. See `docs/GROK_SPRINT_02_REPORT.md`. Migrations were applied in the PGlite test. Fee disagreements stay uncertain. The momom activity walk did not reproduce the published 6,557 rewards. `/scanner` is an empty state.
 
-Railway project `tailedge-grok` exists and is empty (`df27a4d8-640b-4c27-865f-8b891f426af9`). Claude's project `tailedge` was not changed. No services were added because the workspace estimate for this billing period is already about $52.
+Railway project `tailedge-grok` (`df27a4d8-640b-4c27-865f-8b891f426af9`) is running Postgres, worker, and web. Public health: https://web-production-eb443c7f.up.railway.app/api/health. Claude's project `tailedge` was not changed.
 
 Not done: services on `tailedge-grok`, a hosted database for this implementation, a running discovery loop, live socket reconnect, and forecasts. The TailEdge cap remains $35 per month.

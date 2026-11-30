@@ -7,6 +7,8 @@
 
 2026-11-30, owner: pause CryptoEdge and Augen Scanner without deleting them. Running deployments were stopped and the two Augen cron schedules were cleared. Projects, services, and database volumes remain. Reactivation steps are in `docs/RAILWAY_PAUSED_PROJECTS.md`.
 
+2026-11-30, owner: start the services for `tailedge-grok`. Postgres, worker, and web were created in `europe-west4` from `grok/sprint-02-ingestion`. Research mode only. Claude's `tailedge` project was not changed.
+
 2026-11-30 observations from Sprint 01:
 - Data API v1 is retired. New wallet and history calls should use Data API v2.
 - A missing source timestamp is a hard rejection. WeatherEdge's CLOB adapter still falls back to `Date.now()`; TailEdge does not copy that behavior.
