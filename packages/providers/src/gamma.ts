@@ -162,6 +162,14 @@ function readFee(record: Record<string, unknown>): { status: "known" | "missing"
   }
   const taker = record.takerBaseFee;
   const clobBaseFee = typeof taker === "number" && Number.isFinite(taker) ? taker : null;
+  if (record.feesEnabled === false) {
+    const rateDisagrees = gammaRate !== null && gammaRate !== 0;
+    const feeDisagrees = clobBaseFee !== null && clobBaseFee !== 0;
+    if (rateDisagrees || feeDisagrees) {
+      return { status: "uncertain", feeRate: null, reason: "fees_disabled_disagrees_with_rate", clobBaseFee };
+    }
+    return { status: "known", feeRate: 0, reason: "fees_disabled", clobBaseFee };
+  }
   const resolved = resolveResearchFeeRate({ gammaRate, clobBaseFeeBps: clobBaseFee });
   return { status: resolved.status, feeRate: resolved.feeRate, reason: resolved.status === "known" ? null : resolved.reason, clobBaseFee };
 }

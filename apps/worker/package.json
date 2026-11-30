@@ -9,7 +9,9 @@
   },
   "dependencies": {
     "@tailedge/core": "0.1.0",
+    "@tailedge/database": "0.1.0",
     "@tailedge/providers": "0.1.0",
-    "@tailedge/shared": "0.1.0"
+    "@tailedge/shared": "0.1.0",
+    "pg": "^8.23.1"
   }
 }

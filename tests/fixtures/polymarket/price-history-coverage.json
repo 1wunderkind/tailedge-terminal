@@ -1,0 +1,14 @@
+{
+  "observedAt": "2026-11-30T13:43:57.043Z",
+  "endpoint": "GET https://clob.polymarket.com/prices-history?market={token}&interval=max&fidelity=1440",
+  "note": "One closed market per sampled year. Empty history is the real body, not a missing request. This is not a census of every market.",
+  "rows": [
+    { "year": "2020", "id": "12", "question": "Will Joe Biden get Coronavirus before the election?", "endDate": "2020-11-04T00:00:00Z", "status": 200, "historyCount": 0, "first": null },
+    { "year": "2021", "id": "17", "question": "Will Airbnb begin publicly trading before Jan 1, 2021?", "endDate": "2021-01-02T00:00:00Z", "status": 200, "historyCount": 0, "first": null },
+    { "year": "2022", "id": "232124", "question": "Will Princeton University remain the highest ranking national university in the US according to the 2022 US News ranking?", "endDate": "2022-01-01T00:00:00Z", "status": 200, "historyCount": 0, "first": null },
+    { "year": "2023", "id": "240401", "question": "Will Donald Trump be President of the USA on January 6, 2023?", "endDate": "2023-01-06T00:00:00Z", "status": 200, "historyCount": 0, "first": null },
+    { "year": "2024", "id": "240379", "question": "[Single Market] Will Ron DeSantis win the U.S. 2024 Republican presidential nomination?", "endDate": "2024-09-10T00:00:00Z", "status": 200, "historyCount": 568, "first": { "t": 1671148807, "p": 0.25 } },
+    { "year": "2025", "id": "253858", "question": "Will 2024 be the hottest year on record?", "endDate": "2025-03-01T00:00:00Z", "status": 200, "historyCount": 360, "first": { "t": 1705449603, "p": 0.555 } },
+    { "year": "2026", "id": "516710", "question": "US recession in 2025?", "endDate": "2026-02-28T12:00:00Z", "status": 200, "historyCount": 359, "first": { "t": 1736380803, "p": 0.185 } }
+  ]
+}
