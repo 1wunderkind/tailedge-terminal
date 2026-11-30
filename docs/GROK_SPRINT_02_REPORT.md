@@ -26,7 +26,8 @@ Same Cursor cloud VM as Sprint 01. Node.js v22.23.4. No Railway CLI or credentia
 
 - Branch: `grok/sprint-02-ingestion`, created from `693aba7b5dcbc1dd1c302d45b5b9cdcdc4105e42`.
 - `main` and the Claude branches were not modified.
-- Draft pull request URL is added when GitHub returns it.
+- Ingestion commit: `f76cbfec90b687b9f97b6383df5db191f9cc394b`.
+- Draft pull request: https://github.com/1wunderkind/tailedge-terminal/pull/4, stacked on https://github.com/1wunderkind/tailedge-terminal/pull/3.
 - Sprint 01 pull request https://github.com/1wunderkind/tailedge-terminal/pull/3 stays open. Its description was left as edited by the owner.
 
 ## What was tested live
