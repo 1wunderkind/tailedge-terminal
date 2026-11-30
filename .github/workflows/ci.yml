@@ -10,9 +10,15 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 16 = local test cluster; 18 = Railway's postgres-ssl template (WeatherEdge runs 18)
+        postgres: ["16", "18"]
+    name: check (postgres ${{ matrix.postgres }})
     services:
       postgres:
-        image: postgres:16
+        image: postgres:${{ matrix.postgres }}
         env:
           POSTGRES_USER: tailedge
           POSTGRES_PASSWORD: tailedge
@@ -30,6 +36,10 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm test
+      - name: Build web app (also typechecks pages)
+        run: npm run build -w @tailedge/web
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
       - name: Migration and DB behaviour tests
         run: sudo apt-get install -y postgresql-client >/dev/null && bash scripts/test-db.sh
         env:

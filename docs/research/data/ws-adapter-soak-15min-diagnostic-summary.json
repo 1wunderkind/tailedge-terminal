@@ -1,0 +1,28 @@
+{
+  "minutes": 15,
+  "assets": 1000,
+  "finishedAt": "2026-11-29T01:14:33.885Z",
+  "unconfirmedAtEnd": 0,
+  "counters": {
+    "messages": 640726,
+    "snapshots": 1932,
+    "deltas": 1278474,
+    "droppedDeltas": 0,
+    "unsolicitedCloses": 0,
+    "reconnects": 0,
+    "parseErrors": 0,
+    "serverNotices": 0
+  },
+  "events": {
+    "open": 1,
+    "snapshot": 1932
+  },
+  "recon": {
+    "match": 135,
+    "race_rest_newer": 3,
+    "race_rest_older": 1,
+    "divergent": 0,
+    "restError": 1,
+    "noWsBook": 0
+  }
+}

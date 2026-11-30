@@ -25,6 +25,8 @@ export const ReasonCode = {
   MARKET_CONDITION_ID_MISSING: "MARKET_CONDITION_ID_MISSING",
   MARKET_END_DATE_MISSING: "MARKET_END_DATE_MISSING",
   MARKET_FEE_SCHEDULE_UNKNOWN: "MARKET_FEE_SCHEDULE_UNKNOWN",
+  /** Another stored market already has this condition id. */
+  MARKET_CONDITION_ID_CONFLICT: "MARKET_CONDITION_ID_CONFLICT",
 
   // Order books
   BOOK_EMPTY: "BOOK_EMPTY",
@@ -48,6 +50,20 @@ export const ReasonCode = {
 
   // Freshness of maintained books
   BOOK_UNCONFIRMED: "BOOK_UNCONFIRMED",
+
+  // Research filter (deterministic, price/structure based; mandate section 12)
+  FILTER_NOT_TRADING: "FILTER_NOT_TRADING",
+  FILTER_NO_PRICE_OUT_OF_RANGE: "FILTER_NO_PRICE_OUT_OF_RANGE",
+  FILTER_DURATION_OUT_OF_RANGE: "FILTER_DURATION_OUT_OF_RANGE",
+  FILTER_VOLUME_BELOW_MIN: "FILTER_VOLUME_BELOW_MIN",
+  FILTER_SPREAD_TOO_WIDE: "FILTER_SPREAD_TOO_WIDE",
+  FILTER_NO_BOOK: "FILTER_NO_BOOK",
+  FILTER_CATEGORY_EXCLUDED: "FILTER_CATEGORY_EXCLUDED",
+  /** Rules need human review (e.g. a 50/50 clause) before the market can qualify. */
+  FILTER_RULES_REVIEW_REQUIRED: "FILTER_RULES_REVIEW_REQUIRED",
+  FILTER_FEES_UNKNOWN: "FILTER_FEES_UNKNOWN",
+  /** No independent probability forecast: the market can be a research candidate, never a verified opportunity. */
+  FILTER_NO_FORECAST: "FILTER_NO_FORECAST",
 
   // Transport
   HTTP_ERROR: "HTTP_ERROR",

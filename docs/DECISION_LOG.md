@@ -28,3 +28,28 @@
 | D-S02-05 | 2026-11-28 | Do not infer category from `feeType`. | `zero_fees` covered ~470 GPU-rental markets, not only geopolitics. | Final; tag-based classification in backlog |
 | D-S02-06 | 2026-11-28 | Historical price studies start with markets ending 2023; trade-level studies with markets closed from Dec 2023. | Coverage scan of 376 markets (`docs/research/HISTORICAL_DATA_COVERAGE.md`). | Final |
 | D-S02-07 | 2026-11-28 | UMA `price` mapping 0 / 5e17 / 1e18 kept but still labelled `inferred`; `/v2/tokens` remains authoritative. | Corroborated on 5 markets; undocumented by Polymarket; sentinel `"69"` seen on an emergency resolution. | Final |
+
+## Sprint 02 — Phase 1 completion and Phase 2 start (Claude Code, 2026-11-28, branch `claude/sprint-02-ingestion`)
+
+| ID | Date | Decision | Rationale | Status |
+|---|---|---|---|---|
+| D-S02-08 | 2026-11-28 | Migration runner with advisory lock, SHA-256 checksums (refuse edited applied files) and out-of-order detection; the worker migrates on start. | Two Railway instances may start together; applied migrations must be immutable. | Final |
+| D-S02-09 | 2026-11-28 | Change-driven market writes: structural hash of the raw payload (volatile trading fields excluded); volatile fields and snapshots refreshed at most hourly; rejection rows likewise. | Full rewrites would cost ~400 MB of writes per 5-min cycle. Measured on live data: second cycle wrote 121 of 24,392 markets (0.5%). | Final |
+| D-S02-10 | 2026-11-28 | Discovery pages the whole universe but does not persist `sports` (configurable `DISCOVERY_EXCLUDE_CATEGORIES`); excluded markets are counted per run, not stored as rejections. | 115,625 of 143,574 open markets (80%) are sports; mandate allows category exclusions; keeps storage at ~208 MB. | Final; revisit if a sports study is wanted |
+| D-S02-11 | 2026-11-28 | Demo and live data never share a database (`settings.data_mode`, enforced at worker start). Demo mode uses the captured Gamma fixture only and has no book job. | ARCHITECTURE: "Separate demo fixtures from live data". | Final |
+| D-S02-12 | 2026-11-28 | Books for research candidates: one overwritten `current_books` row per token; archive into `book_snapshots` at most hourly (top 20 levels). | ~1.2 M archived level rows/day instead of ~29 M; the scanner reads only current rows. | Final |
+| D-S02-13 | 2026-11-28 | The default research profile `default@1` excludes sports, crypto and weather, and evaluates the No price on the **all-in executable** price for USD 100, not on indicative quotes. | Mandate §11 (exclusion of sister-project categories allowed) and §14 (displayed ≠ executable). | Final; thresholds remain unvalidated |
+| D-S02-14 | 2026-11-28 | Without a forecast a passing market is only `candidate_unverified`; the scanner shows the deterministic break-even P(Yes) = 1 − a instead of any expected value. | Mandate §12: no market without an independent forecast may be presented as positive-EV. | Final |
+| D-S02-15 | 2026-11-28 | WebSocket confirmation time = latest liveness on the connection that delivered the asset's snapshot. | Quiet books receive no messages; supported by 390 reconciliation checks with no unexplained divergence. REST reconciliation stays as backstop. | Assumption, monitored |
+| D-S02-16 | 2026-11-28 | Web access via HTTP Basic auth in `proxy.ts`, failing closed (503 without configured credentials); only `/api/health` is public. Password stored as SHA-256 in the environment. | Mandate §29 private access; minimal moving parts for a single-owner terminal. | Final for now; revisit before any multi-user use |
+| D-S02-17 | 2026-11-28 | `erasableSyntaxOnly` in TypeScript config. | The worker runs via Node type stripping, which cannot execute parameter properties or enums; caught by an end-to-end run. | Final |
+
+## Owner decisions (2026-11-30)
+
+| ID | Date | Decision | Rationale | Status |
+|---|---|---|---|---|
+| D-O-01 | 2026-11-30 | The repository is **public** (owner changed visibility "to make access easier"). Supersedes the "private standalone repo" entry above. | Owner decision. Consequence: everything committed, including research findings and the reference-wallet analysis (public on-chain data), is public; secrets must never be committed (unchanged). | Final |
+| D-O-02 | 2026-11-30 | Budget scope confirmed by the owner ("the budget scope is okay") for the projected ≈ USD 19–29/month (web + worker + PostgreSQL) under the USD 35/month ceiling. | Answer to the open question whether the ceiling includes a share of the Railway subscription. | Final |
+| D-O-03 | 2026-11-30 | Railway provisioning **approved** for project `tailedge` (web, worker, PostgreSQL). | Owner approval required by mandate §26/§34. | Final |
+| D-S02-18 | 2026-11-30 | Backups are **logical** (`pg_dump` → Railway bucket, 14 days) with a **restore check on every run** into a scratch database, run by a Railway cron service. | Native volume backups can only be scheduled in the dashboard and restore by swapping the production volume; a logical dump is portable, can be restored into a scratch database automatically, and so proves restorability daily. Cost ≈ USD 0.1/month. | Final |
+| D-S02-19 | 2026-11-30 | No usage limit set by the agent. | Railway usage limits are workspace-wide and would also affect WeatherEdge and other projects (a hard limit shuts all of them down). Owner sets a soft email alert. | Final |
